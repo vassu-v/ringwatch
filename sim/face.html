@@ -1,0 +1,58 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ringwatch Face Sim</title>
+<style>
+:root{--bg:#111;--fg:#ddd;--mut:#888}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px system-ui;display:flex;flex-direction:column;align-items:center;padding:16px}
+canvas{max-width:100%}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:center;margin:8px 0}
+input[type=range]{width:min(420px,90vw)}
+#t{font-size:28px;font-variant-numeric:tabular-nums}
+small{color:var(--mut)}
+</style></head><body>
+<h2>Ringwatch — 12-LED face</h2>
+<canvas id="c" width="420" height="420"></canvas>
+<div id="t"></div>
+<div class="row"><input id="s" type="range" min="0" max="719" step="1"></div>
+<div class="row">
+ <label><input type="checkbox" id="live" checked> live time</label>
+ <label>minute mode
+  <select id="mode">
+   <option value="snap">snap (nearest 5 min)</option>
+   <option value="blend" selected>blend (fade between 2 LEDs)</option>
+  </select></label>
+</div>
+<small>Amber = hour · Cyan = minute · same LED = white</small>
+<script>
+const N=12,c=document.getElementById('c'),x=c.getContext('2d');
+const s=document.getElementById('s'),live=document.getElementById('live'),mode=document.getElementById('mode'),T=document.getElementById('t');
+const HOUR=[255,140,0],MIN=[0,200,255];
+// returns array of 12 [r,g,b] — same logic the firmware will use
+function frame(h,m,md){
+  const px=Array.from({length:N},()=>[0,0,0]);
+  const add=(i,col,k)=>{i=((i%N)+N)%N;for(let j=0;j<3;j++)px[i][j]=Math.min(255,px[i][j]+col[j]*k)};
+  add(h%12,HOUR,1);
+  if(md==='snap') add(Math.round(m/5),MIN,1);
+  else {const p=m/5,a=Math.floor(p),f=p-a;add(a,MIN,1-f);add(a+1,MIN,f);}
+  return px;
+}
+function draw(h,m){
+  const px=frame(h,m,mode.value),cx=210,cy=210,R=150;
+  x.fillStyle='#0b0b0b';x.fillRect(0,0,420,420);
+  x.lineWidth=34;x.strokeStyle='#1a1a1a';x.beginPath();x.arc(cx,cy,R,0,7);x.stroke();
+  for(let i=0;i<N;i++){
+    const a=i/N*2*Math.PI-Math.PI/2,X=cx+R*Math.cos(a),Y=cy+R*Math.sin(a),[r,g,b]=px[i];
+    x.fillStyle='#2a2a2a';x.fillRect(X-12,Y-12,24,24);
+    if(r+g+b>0){const gr=x.createRadialGradient(X,Y,0,X,Y,30);
+      gr.addColorStop(0,`rgba(${r},${g},${b},1)`);gr.addColorStop(1,`rgba(${r},${g},${b},0)`);
+      x.fillStyle=gr;x.beginPath();x.arc(X,Y,30,0,7);x.fill();}
+  }
+  T.textContent=`${((h+11)%12)+1}:${String(m).padStart(2,'0')}`;
+}
+function tick(){
+  if(live.checked){const d=new Date();s.value=(d.getHours()%12)*60+d.getMinutes();}
+  const v=+s.value;draw(Math.floor(v/60),v%60);
+}
+s.oninput=()=>{live.checked=false;tick()};mode.onchange=tick;live.onchange=tick;
+setInterval(tick,1000);tick();
+</script></body></html>

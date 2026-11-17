@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "author": "ringwatch",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-c3-devkitm-1", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-led-ring", "id": "ring", "top": -40, "left": 220, "attrs": { "pixels": "12" } },
+    { "type": "wokwi-pushbutton", "id": "btn", "top": 200, "left": 230, "attrs": { "color": "blue", "label": "fast-fwd" } }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "ring:DIN", "esp:4", "green", [] ],
+    [ "ring:VCC", "esp:5V.1", "red", [] ],
+    [ "ring:GND", "esp:GND.1", "black", [] ],
+    [ "btn:1.l", "esp:5", "blue", [] ],
+    [ "btn:2.l", "esp:GND.2", "black", [] ]
+  ],
+  "dependencies": {}
+}
