@@ -21,12 +21,16 @@ Quick design preview only; the firmware uses the same rules (firmware/ringwatch/
 // Same rules as firmware/ringwatch/face.h — keep the two in step. (sim/test-face.js checks this block.)
 // Returns 12 entries: null | 'orange' | 'purple' | 'blue'. LED 0 = 12 o'clock, clockwise.
 function faceFrame(h, m) {
-  const N = 12, out = Array(N).fill(null);
+  const N = 12, out = Array(N).fill(null), wrap = i => ((i % N) + N) % N;
   const hourLed = h % N, minLed = Math.floor(m / 5), extra = m % 5;
+  // side fits = gap LED, the blue run and the LED past it are all clear of the hour LED
+  const fits = dir => { for (let k = 1; k <= extra + 2; k++) if (wrap(minLed + dir * k) === hourLed) return false; return true; };
+  const usesTwelve = dir => { for (let k = 2; k <= extra + 1; k++) if (wrap(minLed + dir * k) === 0) return true; return false; };
   if (extra) {
-    let dir = 1;                                  // clockwise first
-    for (let k = 1; k <= extra; k++) if ((minLed + k) % N === hourLed) dir = -1;
-    for (let k = 1; k <= extra; k++) out[(minLed + dir * k + N) % N] = 'blue';
+    const cw = fits(1), ccw = fits(-1);
+    let dir = (cw || !ccw) ? 1 : -1;              // clockwise first; neither fits -> clockwise, touching orange
+    if (cw && ccw && usesTwelve(1) && !usesTwelve(-1)) dir = -1;   // keep blue off 12 if we can
+    for (let k = 2; k <= extra + 1; k++) out[wrap(minLed + dir * k)] = 'blue';   // k = 1 is the gap
   }
   out[minLed] = 'purple';
   out[hourLed] = 'orange';                        // orange wins when they share
