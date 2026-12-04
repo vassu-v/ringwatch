@@ -1,0 +1,43 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ringwatch Sync</title>
+<style>
+:root{--bg:#111;--fg:#ddd;--mut:#888;--acc:#7c3aed}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px system-ui;display:flex;flex-direction:column;align-items:center;padding:24px 16px;text-align:center}
+button{background:var(--acc);color:#fff;border:0;border-radius:12px;padding:16px 28px;font-size:18px;cursor:pointer}
+#log{margin-top:20px;min-height:3em;white-space:pre-line}
+small{color:var(--mut);max-width:420px;margin-top:24px}
+</style></head><body>
+<h2>Ringwatch time sync</h2>
+<button id="go">Connect &amp; sync time</button>
+<div id="log"></div>
+<small>Needs Chrome or Edge with Bluetooth (Android, Windows, macOS; not iPhone Safari).
+The page must be opened from https or localhost, not as a plain file.</small>
+<script>
+const SVC = '8f1d0000-6b2a-4c6e-9a51-2f6e5c7a9b10';   // same as firmware/ringwatch/ble_sync.h
+const CH  = '8f1d0001-6b2a-4c6e-9a51-2f6e5c7a9b10';
+const log = t => document.getElementById('log').textContent = t;
+
+document.getElementById('go').onclick = async () => {
+  if (!navigator.bluetooth) return log('This browser has no Web Bluetooth here. Use Chrome from https or localhost.');
+  let dev;
+  try {
+    dev = await navigator.bluetooth.requestDevice({ filters: [{ services: [SVC] }] });
+    log('Connecting to ' + (dev.name || 'watch') + '…');
+    const gatt = await dev.gatt.connect();
+    const ch = await (await gatt.getPrimaryService(SVC)).getCharacteristic(CH);
+
+    const msg = new DataView(new ArrayBuffer(6));
+    msg.setUint32(0, Math.floor(Date.now() / 1000), true);        // UTC seconds
+    msg.setInt16(4, -new Date().getTimezoneOffset(), true);       // timezone, minutes (IST = 330)
+    await ch.writeValueWithResponse(msg.buffer);
+
+    const back = new TextDecoder().decode(await ch.readValue());
+    log('Synced ✓\nWatch now says ' + back);
+  } catch (e) {
+    log('Failed: ' + e.message);
+  } finally {
+    if (dev && dev.gatt.connected) dev.gatt.disconnect();
+  }
+};
+</script></body></html>

@@ -1,0 +1,73 @@
+// 4 capacitive touch pads around the ring, in clockwise order: 12, 3, 6, 9 o'clock.
+// Finger moves to the next pad clockwise -> TE_CW, to the next pad anticlockwise -> TE_CCW.
+// Any new touch that isn't a rotation step -> TE_TAP.
+//
+// Works on ESP32 (reading drops when touched) and ESP32-S3 (reading rises when touched):
+// a pad counts as touched when its reading moves TOUCH_SENS (default 20%) away from
+// its idle value, in either direction. Idle values are measured at boot, so don't
+// touch the pads while the board starts. Serial command "d" prints live readings.
+#pragma once
+#include <Arduino.h>
+#include <math.h>
+
+#ifndef TOUCH_SENS
+#define TOUCH_SENS 0.20f
+#endif
+#ifndef ROTATE_MS
+#define ROTATE_MS 700       // max gap between two pads to count as one rotation step
+#endif
+
+#define PAD_COUNT 4
+static const uint8_t PAD_PINS[PAD_COUNT] = { TOUCH_PINS };   // TOUCH_PINS set in ringwatch.ino
+
+enum TouchEvent : uint8_t { TE_NONE, TE_TAP, TE_CW, TE_CCW };
+
+struct Pad { float base; uint32_t raw; uint8_t hits; bool down; };
+static Pad pads[PAD_COUNT];
+static int lastPad = -1;
+static uint32_t lastPadMs = 0;
+
+static void touchBegin() {
+  for (int i = 0; i < PAD_COUNT; i++) {
+    float sum = 0;
+    for (int k = 0; k < 16; k++) { sum += touchRead(PAD_PINS[i]); delay(5); }
+    pads[i].base = sum / 16;
+    pads[i].raw = (uint32_t)pads[i].base;
+    pads[i].hits = 0;
+    pads[i].down = false;
+  }
+}
+
+// Call every ~20 ms. Returns at most one event per call.
+static TouchEvent touchPoll() {
+  TouchEvent ev = TE_NONE;
+  const uint32_t now = millis();
+  for (int i = 0; i < PAD_COUNT; i++) {
+    Pad &p = pads[i];
+    p.raw = touchRead(PAD_PINS[i]);
+    const bool active = p.base > 0 && fabsf(((float)p.raw - p.base) / p.base) > TOUCH_SENS;
+    if (active) { if (p.hits < 3) p.hits++; }
+    else { p.hits = 0; p.base += ((float)p.raw - p.base) * 0.01f; }   // follow slow drift
+
+    const bool down = p.hits >= 2;              // 2 readings in a row = a real touch
+    if (down && !p.down) {                      // finger just arrived on pad i
+      if (lastPad >= 0 && i != lastPad && now - lastPadMs < ROTATE_MS) {
+        const int step = (i - lastPad + PAD_COUNT) % PAD_COUNT;
+        if (step == 1) ev = TE_CW;
+        else if (step == PAD_COUNT - 1) ev = TE_CCW;
+      }
+      if (ev == TE_NONE) ev = TE_TAP;
+      lastPad = i;
+    }
+    if (down && i == lastPad) lastPadMs = now;  // resting on a pad keeps the rotation going
+    p.down = down;
+  }
+  return ev;
+}
+
+static void touchPrintDebug() {
+  for (int i = 0; i < PAD_COUNT; i++)
+    Serial.printf("pad%d(GPIO%d) %5u / idle %5u %s   ", i, PAD_PINS[i], (unsigned)pads[i].raw,
+                  (unsigned)pads[i].base, pads[i].down ? "TOUCH" : "     ");
+  Serial.println();
+}
