@@ -44,9 +44,22 @@ same files. Bluetooth partition layout and the NeoPixel library are set there al
 
 ## Using it
 
+The face is **always on, dim**. Between touches the chip is in deep sleep and wakes once a
+minute for a moment to redraw it. A touch or button press wakes it fully: bright face for 8 s,
+then dim but awake for 20 s in total (time for a Bluetooth sync), then deep sleep again.
+It stays awake while a phone is connected or in set-time mode. `DIM_BRIGHT` in
+`ringwatch.ino` sets the always-on level (tune it on the real ring).
+
+On the ESP32-S3 only the 12 o'clock pad can wake it from deep sleep (a chip limit); the
+button always can. On the ESP32 dev board any pad can.
+
+**SuperMini wiring:** see `wiring-supermini.svg`. Build with `py -3.10 -m platformio run -e supermini`.
+
+Wokwi can't simulate deep sleep (it restarts the chip instead), so test sleep on a real board.
+
 | Do | Result |
 |---|---|
-| Touch any pad, or press BOOT | time shows for 8 s |
+| Touch any pad, or press BOOT | bright face for 8 s, awake 20 s |
 | Slide finger 12 → 3 → 6 … while showing | brightness up (anticlockwise: down) |
 | Hold BOOT 1.5 s | set-time mode, face blinks; rotate = ±1 min (fast = ±5); press BOOT to finish |
 | Bluetooth sync | ring flashes green, time shows |

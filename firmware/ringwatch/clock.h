@@ -5,8 +5,10 @@
 #include <sys/time.h>
 #include <stdlib.h>
 #include <stdio.h>
+#include <esp_attr.h>
 
-static int tzMinutes = 330;          // IST (UTC+5:30) until the phone tells us otherwise
+// RTC_DATA_ATTR = kept through deep sleep (the time itself also survives deep sleep).
+RTC_DATA_ATTR static int tzMinutes = 330;   // IST (UTC+5:30) until the phone tells us otherwise
 
 static void applyTz(int tzMin) {
   tzMinutes = tzMin;

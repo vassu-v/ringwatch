@@ -55,8 +55,14 @@ class RwTimeCallbacks : public BLECharacteristicCallbacks {
   }
 };
 
+static volatile bool bleConnected = false;  // the watch stays awake while a phone is connected
+
 class RwServerCallbacks : public BLEServerCallbacks {
-  void onDisconnect(BLEServer *) override { BLEDevice::startAdvertising(); }   // stay findable
+  void onConnect(BLEServer *) override { bleConnected = true; }
+  void onDisconnect(BLEServer *) override {
+    bleConnected = false;
+    BLEDevice::startAdvertising();          // stay findable
+  }
 };
 
 static void bleBegin() {

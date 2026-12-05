@@ -27,19 +27,42 @@ static Pad pads[PAD_COUNT];
 static int lastPad = -1;
 static uint32_t lastPadMs = 0;
 
-static void touchBegin() {
+// Idle readings are measured once at power-up and kept through deep sleep, because after a
+// touch wake-up the finger is still on a pad and a fresh measurement would be wrong.
+RTC_DATA_ATTR static float padIdle[PAD_COUNT];
+
+static void touchBegin(bool measure) {
 #ifdef RW_SIM
   for (int i = 0; i < PAD_COUNT; i++) { pinMode(PAD_PINS[i], INPUT_PULLUP); pads[i] = { 1, 0, 0, false }; }
   return;
 #endif
   for (int i = 0; i < PAD_COUNT; i++) {
-    float sum = 0;
-    for (int k = 0; k < 16; k++) { sum += touchRead(PAD_PINS[i]); delay(5); }
-    pads[i].base = sum / 16;
+    if (measure || padIdle[i] <= 0) {
+      float sum = 0;
+      for (int k = 0; k < 16; k++) { sum += touchRead(PAD_PINS[i]); delay(5); }
+      padIdle[i] = sum / 16;
+    }
+    pads[i].base = padIdle[i];
     pads[i].raw = (uint32_t)pads[i].base;
     pads[i].hits = 0;
     pads[i].down = false;
   }
+}
+
+// Lets a touch wake the chip from deep sleep. ESP32: any pad. ESP32-S3: only one pad can
+// wake it (a chip limit), so the 12 o'clock pad does; the button wakes it on both.
+static void touchArmWake() {
+#ifndef RW_SIM
+  for (int i = 0; i < PAD_COUNT; i++) {
+    const float base = pads[i].base > 0 ? pads[i].base : padIdle[i];
+#if CONFIG_IDF_TARGET_ESP32S3
+    touchSleepWakeUpEnable(PAD_PINS[i], (touch_value_t)(base * (1 + TOUCH_SENS)));   // reading rises
+    break;
+#else
+    touchSleepWakeUpEnable(PAD_PINS[i], (touch_value_t)(base * (1 - TOUCH_SENS)));   // reading drops
+#endif
+  }
+#endif
 }
 
 // Call every ~20 ms. Returns at most one TouchEvent per call. (Returned as uint8_t so the
