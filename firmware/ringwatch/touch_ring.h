@@ -28,6 +28,10 @@ static int lastPad = -1;
 static uint32_t lastPadMs = 0;
 
 static void touchBegin() {
+#ifdef RW_SIM
+  for (int i = 0; i < PAD_COUNT; i++) { pinMode(PAD_PINS[i], INPUT_PULLUP); pads[i] = { 1, 0, 0, false }; }
+  return;
+#endif
   for (int i = 0; i < PAD_COUNT; i++) {
     float sum = 0;
     for (int k = 0; k < 16; k++) { sum += touchRead(PAD_PINS[i]); delay(5); }
@@ -38,14 +42,20 @@ static void touchBegin() {
   }
 }
 
-// Call every ~20 ms. Returns at most one event per call.
-static TouchEvent touchPoll() {
-  TouchEvent ev = TE_NONE;
+// Call every ~20 ms. Returns at most one TouchEvent per call. (Returned as uint8_t so the
+// Arduino IDE's auto-generated declarations work even when this is pasted into the .ino.)
+static uint8_t touchPoll() {
+  uint8_t ev = TE_NONE;
   const uint32_t now = millis();
   for (int i = 0; i < PAD_COUNT; i++) {
     Pad &p = pads[i];
+#ifdef RW_SIM                               // simulator: a push button stands in for each pad
+    const bool active = digitalRead(PAD_PINS[i]) == LOW;
+    p.raw = active;
+#else
     p.raw = touchRead(PAD_PINS[i]);
     const bool active = p.base > 0 && fabsf(((float)p.raw - p.base) / p.base) > TOUCH_SENS;
+#endif
     if (active) { if (p.hits < 3) p.hits++; }
     else { p.hits = 0; p.base += ((float)p.raw - p.base) * 0.01f; }   // follow slow drift
 

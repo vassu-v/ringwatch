@@ -3,18 +3,30 @@
   "author": "ringwatch",
   "editor": "wokwi",
   "parts": [
-    { "type": "board-esp32-c3-devkitm-1", "id": "esp", "top": 0, "left": 0, "attrs": {} },
-    { "type": "wokwi-led-ring", "id": "ring", "top": -40, "left": 220, "attrs": { "pixels": "12" } },
-    { "type": "wokwi-pushbutton", "id": "btn", "top": 200, "left": 230, "attrs": { "color": "blue", "label": "fast-fwd" } }
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": -40, "attrs": {} },
+    { "type": "wokwi-led-ring", "id": "ring", "top": -10, "left": 220, "attrs": { "pixels": "12" } },
+    { "type": "wokwi-pushbutton", "id": "p12", "top": -90, "left": 265, "attrs": { "color": "green", "label": "12" } },
+    { "type": "wokwi-pushbutton", "id": "p3", "top": 55, "left": 400, "attrs": { "color": "green", "label": "3" } },
+    { "type": "wokwi-pushbutton", "id": "p6", "top": 200, "left": 265, "attrs": { "color": "green", "label": "6" } },
+    { "type": "wokwi-pushbutton", "id": "p9", "top": 55, "left": 130, "attrs": { "color": "green", "label": "9" } },
+    { "type": "wokwi-pushbutton", "id": "boot", "top": 280, "left": 60, "attrs": { "color": "red", "label": "BOOT" } }
   ],
   "connections": [
     [ "esp:TX", "$serialMonitor:RX", "", [] ],
     [ "esp:RX", "$serialMonitor:TX", "", [] ],
-    [ "ring:DIN", "esp:4", "green", [] ],
-    [ "ring:VCC", "esp:5V.1", "red", [] ],
+    [ "ring:DIN", "esp:18", "green", [] ],
+    [ "ring:VCC", "esp:5V", "red", [] ],
     [ "ring:GND", "esp:GND.1", "black", [] ],
-    [ "btn:1.l", "esp:5", "blue", [] ],
-    [ "btn:2.l", "esp:GND.2", "black", [] ]
+    [ "p12:1.l", "esp:32", "blue", [] ],
+    [ "p12:2.l", "esp:GND.1", "black", [] ],
+    [ "p3:1.l", "esp:33", "blue", [] ],
+    [ "p3:2.l", "esp:GND.1", "black", [] ],
+    [ "p6:1.l", "esp:27", "blue", [] ],
+    [ "p6:2.l", "esp:GND.1", "black", [] ],
+    [ "p9:1.l", "esp:14", "blue", [] ],
+    [ "p9:2.l", "esp:GND.1", "black", [] ],
+    [ "boot:1.l", "esp:0", "red", [] ],
+    [ "boot:2.l", "esp:GND.1", "black", [] ]
   ],
   "dependencies": {}
 }

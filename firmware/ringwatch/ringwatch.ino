@@ -9,6 +9,8 @@
 //                                   (fast rotation = 5 min), press BOOT to finish
 //   Bluetooth sync               -> ring flashes green once
 // Serial (115200, "Newline"):  t 9:17  sets the time  |  d  toggles touch readings
+// #define RW_SIM   // Wokwi build: push buttons instead of touch pads, no Bluetooth
+                    // (tools/make_wokwi.js turns this on when it builds firmware/wokwi/sketch.ino)
 #include <Adafruit_NeoPixel.h>
 #include <WiFi.h>
 
@@ -153,8 +155,12 @@ void setup() {
   setLocalHM(10, 10);                       // placeholder until a sync
   touchBegin();                             // hands off the pads during boot
   netTime();
+#ifdef RW_SIM
+  Serial.println("Ringwatch ready (simulator: buttons = pads, no Bluetooth). Type  t H:MM");
+#else
   bleBegin();
   Serial.println("Ringwatch ready. Sync over Bluetooth, or type  t H:MM");
+#endif
   wake();
 }
 
