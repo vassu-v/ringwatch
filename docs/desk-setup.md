@@ -19,7 +19,20 @@ aluminium foil or copper tape (about 1 cm) taped around the ring at 12, 3, 6 and
 Keep the four wires apart and short. Later, test the same pads under the clear cover
 you plan to use, since a cover makes the change in reading smaller.
 
-## Arduino IDE
+## PlatformIO (already on this PC, compiles both boards)
+
+From the `ringwatch` folder:
+
+```
+py -3.10 -m platformio run                      # build ESP32 + ESP32-S3
+py -3.10 -m platformio run -e esp32 -t upload   # upload to the ESP32 dev board
+py -3.10 -m platformio device monitor           # serial monitor (type  t 9:17  then Enter)
+```
+
+`platformio.ini` points at `firmware/ringwatch`, so PlatformIO and the Arduino IDE build the
+same files. Bluetooth partition layout and the NeoPixel library are set there already.
+
+## Arduino IDE (alternative)
 
 1. Boards Manager: install **esp32 by Espressif**.
 2. Library Manager: install **Adafruit NeoPixel**.
