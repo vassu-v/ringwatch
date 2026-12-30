@@ -1,0 +1,49 @@
+{
+ "title": "Press face",
+ "format": "5.163",
+ "target": 2,
+ "body": "face",
+ "inputs": ["50 N"],
+ "partMaterial": "PA12",
+ "madeFor": {
+  "loads": "source=d18gzcx42166136261;axis=z;parts=15eu0,6,0 991gl,1,0 akg7d,1,0 bpv4o,1,0 f7v1o,1,0 hqe2v,2,2 jsv6a,1,0 p1bpw,2,0 pvtci,2,2 qnuvs,1,1 qw55h,1,0 rx1h8,1,1 xl76m,1,0 yk7b0,1,0;hqe2v:contact=-27,27,-27,21.2,-21.2,27 -27,27,-7.8,-7.5,7.5,7.8 7.7,12.6,7.7,7.7,8.8,8.8;pvtci:contact=-27,27,-6.8,-6.8,6.8,6.8 -27,27,-27,26.3,-26.3,27 7.7,12.6,7.7,7.7,7.7,7.7;qnuvs:contact=-27,27,-27,27 -27,27,-27,27 7.7,12.6,7.7,11.6;rx1h8:contact=-27,27,-25,25 -27,27,-25,25 7.7,12.6,7.7,8.4;qnuvs:material=PA12;rx1h8:material=FR4;50 N @  @ 50=50;qnuvs:layout=5270,0,0,0,-10.4,54.1,54.1,4.9;#=8t1rod",
+  "touches": "0=1;0:qnuvs=1;1=1;1:qnuvs=1;1:rx1h8=1;2=1;2:qnuvs=1",
+  "strength": "formed=",
+  "answer": "source=d18gzcx42166136261;axis=z;solid=3792116925;strength=2557954344;up=[0,0,1];asked=642632707;seconds=29",
+  "edges": "112o6zy=x 21.2~21.2 -25.19~25.19 middle max:25.19 max0:16.7,y 0~0 -25.2~25.16 middle min0:-16.7 max0:16.7,z 11.6~11.6 11.6~11.6 near min:11.6 min:11.6|soft_hole curved [0,0,0.64] from [-16.7,-16.7,11.1] to [16.7,16.7,11.6] 0t7z-lpm3-7-@zlke"
+ },
+ "partBox": [
+  [-27.05,-27.05,7.7],
+  [27.05,27.05,12.6]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": "60 s",
+ "temperature": "35 °C",
+ "clamps": [
+  {
+   "name": "Glued rim",
+   "faces": [
+    "disc flat [0,0,-1] from [-27.05,-27.05,10] to [27.05,27.05,10] 0t7z-lpm3-10-@o4qu"
+   ]
+  },
+  {
+   "name": "Rests on case",
+   "faces": [
+    "hoop flat [0,0,-1] from [-17.3,-17.3,7.7] to [17.3,17.3,7.7] 0t7z-lpm3-10-@yz4x"
+   ],
+   "rests": true
+  }
+ ],
+ "forces": [
+  {
+   "name": "Thumb over an LED",
+   "faces": [
+    "hoop flat [0,0,1] from [-25.19,-25.14,11.6] to [25.19,25.08,11.6] 0t7z-lpm3-44-@028z"
+   ],
+   "spot": ["21.2 mm",0,"11.6 mm"],
+   "force": [0,0,"-50 N"],
+   "supports": false
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "LiPo cell 502030" {
+  mass 6 g
+  color "#c4c8cc"
+  bought
+  designation "502030 3.7 V 250 mAh LiPo with protection board"
+  // rough: 5.2 x 20.5 x 32 comes from makers' listings, protection board included
+  sketch plan on xy(1.1 mm) { pouch = rect(32 mm, 20.5 mm, center: [0, 6.25 mm], corner: 0.8 mm) }
+  pouch = extrude(plan, 5.2 mm)
+  soft = fillet(edges(pouch, horizontal), 0.8 mm)
+  color pouch.near([16 mm, 6.25 mm, 3.6 mm]) "#e0a33a"
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,1268 @@
+{
+ "title": "Try it",
+ "show": "world",
+ "format": "4.163",
+ "physics": 8,
+ "result": "simulated",
+ "place": "desk",
+ "about": "Orange is the hour, purple the five-minute mark, blue the extra minutes. Touch sensing here is ideal.",
+ "design": {
+  "fixed": true,
+  "hollow": [
+   "body"
+  ]
+ },
+ "floor": {
+  "z": "-70 mm"
+ },
+ "props": {
+  "cushion": {
+   "fixed": true,
+   "material": "fabric",
+   "at": [
+    "0 mm",
+    "0 mm",
+    "-21.4 mm"
+   ],
+   "shapes": [
+    {
+     "prism": [
+      [
+       "32.00 mm",
+       "0.0 mm"
+      ],
+      [
+       "31.73 mm",
+       "2.95 mm"
+      ],
+      [
+       "30.91 mm",
+       "5.85 mm"
+      ],
+      [
+       "29.56 mm",
+       "8.65 mm"
+      ],
+      [
+       "27.71 mm",
+       "11.3 mm"
+      ],
+      [
+       "25.38 mm",
+       "13.76 mm"
+      ],
+      [
+       "22.63 mm",
+       "15.98 mm"
+      ],
+      [
+       "19.48 mm",
+       "17.93 mm"
+      ],
+      [
+       "16.00 mm",
+       "19.57 mm"
+      ],
+      [
+       "12.24 mm",
+       "20.88 mm"
+      ],
+      [
+       "8.28 mm",
+       "21.83 mm"
+      ],
+      [
+       "4.18 mm",
+       "22.41 mm"
+      ],
+      [
+       "0.00 mm",
+       "22.6 mm"
+      ],
+      [
+       "-4.18 mm",
+       "22.41 mm"
+      ],
+      [
+       "-8.28 mm",
+       "21.83 mm"
+      ],
+      [
+       "-12.24 mm",
+       "20.88 mm"
+      ],
+      [
+       "-16.00 mm",
+       "19.57 mm"
+      ],
+      [
+       "-19.48 mm",
+       "17.93 mm"
+      ],
+      [
+       "-22.63 mm",
+       "15.98 mm"
+      ],
+      [
+       "-25.38 mm",
+       "13.76 mm"
+      ],
+      [
+       "-27.71 mm",
+       "11.3 mm"
+      ],
+      [
+       "-29.56 mm",
+       "8.65 mm"
+      ],
+      [
+       "-30.91 mm",
+       "5.85 mm"
+      ],
+      [
+       "-31.73 mm",
+       "2.95 mm"
+      ],
+      [
+       "-32.00 mm",
+       "0.0 mm"
+      ],
+      [
+       "-31.73 mm",
+       "-2.95 mm"
+      ],
+      [
+       "-30.91 mm",
+       "-5.85 mm"
+      ],
+      [
+       "-29.56 mm",
+       "-8.65 mm"
+      ],
+      [
+       "-27.71 mm",
+       "-11.3 mm"
+      ],
+      [
+       "-25.38 mm",
+       "-13.76 mm"
+      ],
+      [
+       "-22.63 mm",
+       "-15.98 mm"
+      ],
+      [
+       "-19.48 mm",
+       "-17.93 mm"
+      ],
+      [
+       "-16.00 mm",
+       "-19.57 mm"
+      ],
+      [
+       "-12.24 mm",
+       "-20.88 mm"
+      ],
+      [
+       "-8.28 mm",
+       "-21.83 mm"
+      ],
+      [
+       "-4.18 mm",
+       "-22.41 mm"
+      ],
+      [
+       "-0.00 mm",
+       "-22.6 mm"
+      ],
+      [
+       "4.18 mm",
+       "-22.41 mm"
+      ],
+      [
+       "8.28 mm",
+       "-21.83 mm"
+      ],
+      [
+       "12.24 mm",
+       "-20.88 mm"
+      ],
+      [
+       "16.00 mm",
+       "-19.57 mm"
+      ],
+      [
+       "19.48 mm",
+       "-17.93 mm"
+      ],
+      [
+       "22.63 mm",
+       "-15.98 mm"
+      ],
+      [
+       "25.38 mm",
+       "-13.76 mm"
+      ],
+      [
+       "27.71 mm",
+       "-11.3 mm"
+      ],
+      [
+       "29.56 mm",
+       "-8.65 mm"
+      ],
+      [
+       "30.91 mm",
+       "-5.85 mm"
+      ],
+      [
+       "31.73 mm",
+       "-2.95 mm"
+      ]
+     ],
+     "width": "112 mm",
+     "turn": [
+      0,
+      0,
+      "90 deg"
+     ],
+     "color": "#dcd5c8"
+    },
+    {
+     "prism": [
+      [
+       "29.65 mm",
+       "0.0 mm"
+      ],
+      [
+       "29.39 mm",
+       "2.61 mm"
+      ],
+      [
+       "28.64 mm",
+       "5.18 mm"
+      ],
+      [
+       "27.39 mm",
+       "7.65 mm"
+      ],
+      [
+       "25.68 mm",
+       "10.0 mm"
+      ],
+      [
+       "23.52 mm",
+       "12.18 mm"
+      ],
+      [
+       "20.96 mm",
+       "14.14 mm"
+      ],
+      [
+       "18.05 mm",
+       "15.87 mm"
+      ],
+      [
+       "14.82 mm",
+       "17.32 mm"
+      ],
+      [
+       "11.34 mm",
+       "18.48 mm"
+      ],
+      [
+       "7.67 mm",
+       "19.32 mm"
+      ],
+      [
+       "3.87 mm",
+       "19.83 mm"
+      ],
+      [
+       "0.00 mm",
+       "20.0 mm"
+      ],
+      [
+       "-3.87 mm",
+       "19.83 mm"
+      ],
+      [
+       "-7.67 mm",
+       "19.32 mm"
+      ],
+      [
+       "-11.34 mm",
+       "18.48 mm"
+      ],
+      [
+       "-14.82 mm",
+       "17.32 mm"
+      ],
+      [
+       "-18.05 mm",
+       "15.87 mm"
+      ],
+      [
+       "-20.96 mm",
+       "14.14 mm"
+      ],
+      [
+       "-23.52 mm",
+       "12.18 mm"
+      ],
+      [
+       "-25.68 mm",
+       "10.0 mm"
+      ],
+      [
+       "-27.39 mm",
+       "7.65 mm"
+      ],
+      [
+       "-28.64 mm",
+       "5.18 mm"
+      ],
+      [
+       "-29.39 mm",
+       "2.61 mm"
+      ],
+      [
+       "-29.65 mm",
+       "0.0 mm"
+      ],
+      [
+       "-29.39 mm",
+       "-2.61 mm"
+      ],
+      [
+       "-28.64 mm",
+       "-5.18 mm"
+      ],
+      [
+       "-27.39 mm",
+       "-7.65 mm"
+      ],
+      [
+       "-25.68 mm",
+       "-10.0 mm"
+      ],
+      [
+       "-23.52 mm",
+       "-12.18 mm"
+      ],
+      [
+       "-20.96 mm",
+       "-14.14 mm"
+      ],
+      [
+       "-18.05 mm",
+       "-15.87 mm"
+      ],
+      [
+       "-14.82 mm",
+       "-17.32 mm"
+      ],
+      [
+       "-11.34 mm",
+       "-18.48 mm"
+      ],
+      [
+       "-7.67 mm",
+       "-19.32 mm"
+      ],
+      [
+       "-3.87 mm",
+       "-19.83 mm"
+      ],
+      [
+       "-0.00 mm",
+       "-20.0 mm"
+      ],
+      [
+       "3.87 mm",
+       "-19.83 mm"
+      ],
+      [
+       "7.67 mm",
+       "-19.32 mm"
+      ],
+      [
+       "11.34 mm",
+       "-18.48 mm"
+      ],
+      [
+       "14.82 mm",
+       "-17.32 mm"
+      ],
+      [
+       "18.05 mm",
+       "-15.87 mm"
+      ],
+      [
+       "20.96 mm",
+       "-14.14 mm"
+      ],
+      [
+       "23.52 mm",
+       "-12.18 mm"
+      ],
+      [
+       "25.68 mm",
+       "-10.0 mm"
+      ],
+      [
+       "27.39 mm",
+       "-7.65 mm"
+      ],
+      [
+       "28.64 mm",
+       "-5.18 mm"
+      ],
+      [
+       "29.39 mm",
+       "-2.61 mm"
+      ]
+     ],
+     "width": "120 mm",
+     "turn": [
+      0,
+      0,
+      "90 deg"
+     ],
+     "color": "#dcd5c8"
+    }
+   ]
+  },
+  "stand": {
+   "fixed": true,
+   "material": "walnut",
+   "shapes": [
+    {
+     "box": [
+      "160 mm",
+      "92 mm",
+      "8 mm"
+     ],
+     "round": "3 mm",
+     "at": [
+      "0 mm",
+      "0 mm",
+      "-66 mm"
+     ],
+     "color": "#6b432b"
+    },
+    {
+     "box": [
+      "8 mm",
+      "48 mm",
+      "44 mm"
+     ],
+     "round": "3 mm",
+     "at": [
+      "-64.2 mm",
+      "0 mm",
+      "-41 mm"
+     ],
+     "color": "#6b432b"
+    },
+    {
+     "box": [
+      "8 mm",
+      "48 mm",
+      "44 mm"
+     ],
+     "round": "3 mm",
+     "at": [
+      "64.2 mm",
+      "0 mm",
+      "-41 mm"
+     ],
+     "color": "#6b432b"
+    }
+   ]
+  },
+  "mug": {
+   "model": "mug",
+   "at": [
+    "135 mm",
+    "125 mm",
+    "-70 mm"
+   ]
+  },
+  "pencil": {
+   "model": "pencil",
+   "at": [
+    "-125 mm",
+    "20 mm",
+    "-66 mm"
+   ],
+   "turn": [
+    0,
+    0,
+    "80 deg"
+   ]
+  },
+  "pad12": {
+   "fixed": true,
+   "at": [
+    "0 mm",
+    "31 mm",
+    "8.2 mm"
+   ],
+   "opacity": 0.02,
+   "material": "silicone",
+   "shapes": [
+    {
+     "cylinder": [
+      "9 mm",
+      "0.4 mm"
+     ],
+     "color": "#b9ae9b"
+    }
+   ]
+  },
+  "pad3": {
+   "fixed": true,
+   "at": [
+    "27.6 mm",
+    "0 mm",
+    "body.zmax + 0.4 mm"
+   ],
+   "opacity": 0.02,
+   "material": "silicone",
+   "shapes": [
+    {
+     "cylinder": [
+      "9 mm",
+      "0.4 mm"
+     ],
+     "color": "#b9ae9b"
+    }
+   ]
+  },
+  "pad6": {
+   "fixed": true,
+   "at": [
+    "0 mm",
+    "-31 mm",
+    "8.2 mm"
+   ],
+   "opacity": 0.02,
+   "material": "silicone",
+   "shapes": [
+    {
+     "cylinder": [
+      "9 mm",
+      "0.4 mm"
+     ],
+     "color": "#b9ae9b"
+    }
+   ]
+  },
+  "pad9": {
+   "fixed": true,
+   "at": [
+    "-27.6 mm",
+    "0 mm",
+    "body.zmax + 0.4 mm"
+   ],
+   "opacity": 0.02,
+   "material": "silicone",
+   "shapes": [
+    {
+     "cylinder": [
+      "9 mm",
+      "0.4 mm"
+     ],
+     "color": "#b9ae9b"
+    }
+   ]
+  },
+  "led0": {
+   "fixed": true,
+   "opacity": 0,
+   "at": [
+    "(body.ring_od + body.ring_id) / 4 * cos(90 deg)",
+    "(body.ring_od + body.ring_id) / 4 * sin(90 deg)",
+    "face.zmax - 1.35 mm"
+   ],
+   "turn": [
+    0,
+    0,
+    "90 deg"
+   ],
+   "shapes": [
+    {
+     "box": [
+      "5.6 mm",
+      "5.6 mm",
+      "1.2 mm"
+     ],
+     "round": "0.5 mm",
+     "finish": "glow",
+     "color": "#ffffff",
+     "ghost": true
+    }
+   ]
+  },
+  "led1": {
+   "fixed": true,
+   "opacity": 0,
+   "at": [
+    "(body.ring_od + body.ring_id) / 4 * cos(60 deg)",
+    "(body.ring_od + body.ring_id) / 4 * sin(60 deg)",
+    "face.zmax - 1.35 mm"
+   ],
+   "turn": [
+    0,
+    0,
+    "60 deg"
+   ],
+   "shapes": [
+    {
+     "box": [
+      "5.6 mm",
+      "5.6 mm",
+      "1.2 mm"
+     ],
+     "round": "0.5 mm",
+     "finish": "glow",
+     "color": "#ffffff",
+     "ghost": true
+    }
+   ]
+  },
+  "led2": {
+   "fixed": true,
+   "opacity": 0,
+   "at": [
+    "(body.ring_od + body.ring_id) / 4 * cos(30 deg)",
+    "(body.ring_od + body.ring_id) / 4 * sin(30 deg)",
+    "face.zmax - 1.35 mm"
+   ],
+   "turn": [
+    0,
+    0,
+    "30 deg"
+   ],
+   "shapes": [
+    {
+     "box": [
+      "5.6 mm",
+      "5.6 mm",
+      "1.2 mm"
+     ],
+     "round": "0.5 mm",
+     "finish": "glow",
+     "color": "#ffffff",
+     "ghost": true
+    }
+   ]
+  },
+  "led3": {
+   "fixed": true,
+   "opacity": 0,
+   "at": [
+    "(body.ring_od + body.ring_id) / 4 * cos(0 deg)",
+    "(body.ring_od + body.ring_id) / 4 * sin(0 deg)",
+    "face.zmax - 1.35 mm"
+   ],
+   "turn": [
+    0,
+    0,
+    "0 deg"
+   ],
+   "shapes": [
+    {
+     "box": [
+      "5.6 mm",
+      "5.6 mm",
+      "1.2 mm"
+     ],
+     "round": "0.5 mm",
+     "finish": "glow",
+     "color": "#ffffff",
+     "ghost": true
+    }
+   ]
+  },
+  "led4": {
+   "fixed": true,
+   "opacity": 0,
+   "at": [
+    "(body.ring_od + body.ring_id) / 4 * cos(-30 deg)",
+    "(body.ring_od + body.ring_id) / 4 * sin(-30 deg)",
+    "face.zmax - 1.35 mm"
+   ],
+   "turn": [
+    0,
+    0,
+    "-30 deg"
+   ],
+   "shapes": [
+    {
+     "box": [
+      "5.6 mm",
+      "5.6 mm",
+      "1.2 mm"
+     ],
+     "round": "0.5 mm",
+     "finish": "glow",
+     "color": "#ffffff",
+     "ghost": true
+    }
+   ]
+  },
+  "led5": {
+   "fixed": true,
+   "opacity": 0,
+   "at": [
+    "(body.ring_od + body.ring_id) / 4 * cos(-60 deg)",
+    "(body.ring_od + body.ring_id) / 4 * sin(-60 deg)",
+    "face.zmax - 1.35 mm"
+   ],
+   "turn": [
+    0,
+    0,
+    "-60 deg"
+   ],
+   "shapes": [
+    {
+     "box": [
+      "5.6 mm",
+      "5.6 mm",
+      "1.2 mm"
+     ],
+     "round": "0.5 mm",
+     "finish": "glow",
+     "color": "#ffffff",
+     "ghost": true
+    }
+   ]
+  },
+  "led6": {
+   "fixed": true,
+   "opacity": 0,
+   "at": [
+    "(body.ring_od + body.ring_id) / 4 * cos(-90 deg)",
+    "(body.ring_od + body.ring_id) / 4 * sin(-90 deg)",
+    "face.zmax - 1.35 mm"
+   ],
+   "turn": [
+    0,
+    0,
+    "-90 deg"
+   ],
+   "shapes": [
+    {
+     "box": [
+      "5.6 mm",
+      "5.6 mm",
+      "1.2 mm"
+     ],
+     "round": "0.5 mm",
+     "finish": "glow",
+     "color": "#ffffff",
+     "ghost": true
+    }
+   ]
+  },
+  "led7": {
+   "fixed": true,
+   "opacity": 0,
+   "at": [
+    "(body.ring_od + body.ring_id) / 4 * cos(-120 deg)",
+    "(body.ring_od + body.ring_id) / 4 * sin(-120 deg)",
+    "face.zmax - 1.35 mm"
+   ],
+   "turn": [
+    0,
+    0,
+    "-120 deg"
+   ],
+   "shapes": [
+    {
+     "box": [
+      "5.6 mm",
+      "5.6 mm",
+      "1.2 mm"
+     ],
+     "round": "0.5 mm",
+     "finish": "glow",
+     "color": "#ffffff",
+     "ghost": true
+    }
+   ]
+  },
+  "led8": {
+   "fixed": true,
+   "opacity": 0,
+   "at": [
+    "(body.ring_od + body.ring_id) / 4 * cos(-150 deg)",
+    "(body.ring_od + body.ring_id) / 4 * sin(-150 deg)",
+    "face.zmax - 1.35 mm"
+   ],
+   "turn": [
+    0,
+    0,
+    "-150 deg"
+   ],
+   "shapes": [
+    {
+     "box": [
+      "5.6 mm",
+      "5.6 mm",
+      "1.2 mm"
+     ],
+     "round": "0.5 mm",
+     "finish": "glow",
+     "color": "#ffffff",
+     "ghost": true
+    }
+   ]
+  },
+  "led9": {
+   "fixed": true,
+   "opacity": 0,
+   "at": [
+    "(body.ring_od + body.ring_id) / 4 * cos(-180 deg)",
+    "(body.ring_od + body.ring_id) / 4 * sin(-180 deg)",
+    "face.zmax - 1.35 mm"
+   ],
+   "turn": [
+    0,
+    0,
+    "-180 deg"
+   ],
+   "shapes": [
+    {
+     "box": [
+      "5.6 mm",
+      "5.6 mm",
+      "1.2 mm"
+     ],
+     "round": "0.5 mm",
+     "finish": "glow",
+     "color": "#ffffff",
+     "ghost": true
+    }
+   ]
+  },
+  "led10": {
+   "fixed": true,
+   "opacity": 0,
+   "at": [
+    "(body.ring_od + body.ring_id) / 4 * cos(-210 deg)",
+    "(body.ring_od + body.ring_id) / 4 * sin(-210 deg)",
+    "face.zmax - 1.35 mm"
+   ],
+   "turn": [
+    0,
+    0,
+    "-210 deg"
+   ],
+   "shapes": [
+    {
+     "box": [
+      "5.6 mm",
+      "5.6 mm",
+      "1.2 mm"
+     ],
+     "round": "0.5 mm",
+     "finish": "glow",
+     "color": "#ffffff",
+     "ghost": true
+    }
+   ]
+  },
+  "led11": {
+   "fixed": true,
+   "opacity": 0,
+   "at": [
+    "(body.ring_od + body.ring_id) / 4 * cos(-240 deg)",
+    "(body.ring_od + body.ring_id) / 4 * sin(-240 deg)",
+    "face.zmax - 1.35 mm"
+   ],
+   "turn": [
+    0,
+    0,
+    "-240 deg"
+   ],
+   "shapes": [
+    {
+     "box": [
+      "5.6 mm",
+      "5.6 mm",
+      "1.2 mm"
+     ],
+     "round": "0.5 mm",
+     "finish": "glow",
+     "color": "#ffffff",
+     "ghost": true
+    }
+   ]
+  }
+ },
+ "grips": {
+  "pad6": {
+   "kind": "finger",
+   "at": [
+    0,
+    0,
+    "0.2 mm"
+   ],
+   "from": [
+    0,
+    0,
+    1
+   ]
+  }
+ },
+ "camera": {
+  "from": [
+   "22 deg",
+   "38 deg"
+  ],
+  "at": [
+   "0 mm",
+   "0 mm",
+   "-10 mm"
+  ],
+  "span": "190 mm"
+ },
+ "electronics": {
+  "sensors": {
+   "t12": {
+    "touch": "pad12"
+   },
+   "t3": {
+    "touch": "pad3"
+   },
+   "t6": {
+    "touch": "pad6"
+   },
+   "t9": {
+    "touch": "pad9"
+   }
+  },
+  "loop": {
+   "touched": "max(max(t12, t3), max(t6, t9))",
+   "on": "max(on, rose(touched))",
+   "awake": "on * (since(touched) < 8 s)",
+   "lit": "if(awake, 1, 0.22)",
+   "hour": "mod(floor(clock / 60 min), 12)",
+   "five": "floor(mod(clock / 1 min, 60) / 5)",
+   "extra": "mod(round(clock / 1 min), 5)",
+   "ahead": "mod(hour - five, 12)",
+   "back": "mod(five - hour, 12)",
+   "cwbad": "(extra > 0) * (ahead > 0) * (ahead <= extra + 2)",
+   "ccwbad": "(extra > 0) * (back > 0) * (back <= extra + 2)",
+   "cw12": "(mod(0 - five, 12) >= 2) * (mod(0 - five, 12) <= extra + 1)",
+   "ccw12": "(five >= 2) * (five <= extra + 1)",
+   "flip": "max(cwbad * not(ccwbad), not(cwbad) * not(ccwbad) * cw12 * not(ccw12))"
+  },
+  "outputs": [
+   {
+    "change": "led0",
+    "when": "(if(flip, mod(five - 0, 12), mod(0 - five, 12)) >= 2) * (if(flip, mod(five - 0, 12), mod(0 - five, 12)) <= extra + 1)",
+    "opacity": "lit",
+    "glow": "lit",
+    "color": "#2f7bff"
+   },
+   {
+    "change": "led0",
+    "when": "is(five, 0)",
+    "opacity": "lit",
+    "glow": "lit",
+    "color": "#a040ff"
+   },
+   {
+    "change": "led0",
+    "when": "is(hour, 0)",
+    "opacity": "lit",
+    "glow": "lit",
+    "color": "#ff7a18"
+   },
+   {
+    "change": "led1",
+    "when": "(if(flip, mod(five - 1, 12), mod(1 - five, 12)) >= 2) * (if(flip, mod(five - 1, 12), mod(1 - five, 12)) <= extra + 1)",
+    "opacity": "lit",
+    "glow": "lit",
+    "color": "#2f7bff"
+   },
+   {
+    "change": "led1",
+    "when": "is(five, 1)",
+    "opacity": "lit",
+    "glow": "lit",
+    "color": "#a040ff"
+   },
+   {
+    "change": "led1",
+    "when": "is(hour, 1)",
+    "opacity": "lit",
+    "glow": "lit",
+    "color": "#ff7a18"
+   },
+   {
+    "change": "led2",
+    "when": "(if(flip, mod(five - 2, 12), mod(2 - five, 12)) >= 2) * (if(flip, mod(five - 2, 12), mod(2 - five, 12)) <= extra + 1)",
+    "opacity": "lit",
+    "glow": "lit",
+    "color": "#2f7bff"
+   },
+   {
+    "change": "led2",
+    "when": "is(five, 2)",
+    "opacity": "lit",
+    "glow": "lit",
+    "color": "#a040ff"
+   },
+   {
+    "change": "led2",
+    "when": "is(hour, 2)",
+    "opacity": "lit",
+    "glow": "lit",
+    "color": "#ff7a18"
+   },
+   {
+    "change": "led3",
+    "when": "(if(flip, mod(five - 3, 12), mod(3 - five, 12)) >= 2) * (if(flip, mod(five - 3, 12), mod(3 - five, 12)) <= extra + 1)",
+    "opacity": "lit",
+    "glow": "lit",
+    "color": "#2f7bff"
+   },
+   {
+    "change": "led3",
+    "when": "is(five, 3)",
+    "opacity": "lit",
+    "glow": "lit",
+    "color": "#a040ff"
+   },
+   {
+    "change": "led3",
+    "when": "is(hour, 3)",
+    "opacity": "lit",
+    "glow": "lit",
+    "color": "#ff7a18"
+   },
+   {
+    "change": "led4",
+    "when": "(if(flip, mod(five - 4, 12), mod(4 - five, 12)) >= 2) * (if(flip, mod(five - 4, 12), mod(4 - five, 12)) <= extra + 1)",
+    "opacity": "lit",
+    "glow": "lit",
+    "color": "#2f7bff"
+   },
+   {
+    "change": "led4",
+    "when": "is(five, 4)",
+    "opacity": "lit",
+    "glow": "lit",
+    "color": "#a040ff"
+   },
+   {
+    "change": "led4",
+    "when": "is(hour, 4)",
+    "opacity": "lit",
+    "glow": "lit",
+    "color": "#ff7a18"
+   },
+   {
+    "change": "led5",
+    "when": "(if(flip, mod(five - 5, 12), mod(5 - five, 12)) >= 2) * (if(flip, mod(five - 5, 12), mod(5 - five, 12)) <= extra + 1)",
+    "opacity": "lit",
+    "glow": "lit",
+    "color": "#2f7bff"
+   },
+   {
+    "change": "led5",
+    "when": "is(five, 5)",
+    "opacity": "lit",
+    "glow": "lit",
+    "color": "#a040ff"
+   },
+   {
+    "change": "led5",
+    "when": "is(hour, 5)",
+    "opacity": "lit",
+    "glow": "lit",
+    "color": "#ff7a18"
+   },
+   {
+    "change": "led6",
+    "when": "(if(flip, mod(five - 6, 12), mod(6 - five, 12)) >= 2) * (if(flip, mod(five - 6, 12), mod(6 - five, 12)) <= extra + 1)",
+    "opacity": "lit",
+    "glow": "lit",
+    "color": "#2f7bff"
+   },
+   {
+    "change": "led6",
+    "when": "is(five, 6)",
+    "opacity": "lit",
+    "glow": "lit",
+    "color": "#a040ff"
+   },
+   {
+    "change": "led6",
+    "when": "is(hour, 6)",
+    "opacity": "lit",
+    "glow": "lit",
+    "color": "#ff7a18"
+   },
+   {
+    "change": "led7",
+    "when": "(if(flip, mod(five - 7, 12), mod(7 - five, 12)) >= 2) * (if(flip, mod(five - 7, 12), mod(7 - five, 12)) <= extra + 1)",
+    "opacity": "lit",
+    "glow": "lit",
+    "color": "#2f7bff"
+   },
+   {
+    "change": "led7",
+    "when": "is(five, 7)",
+    "opacity": "lit",
+    "glow": "lit",
+    "color": "#a040ff"
+   },
+   {
+    "change": "led7",
+    "when": "is(hour, 7)",
+    "opacity": "lit",
+    "glow": "lit",
+    "color": "#ff7a18"
+   },
+   {
+    "change": "led8",
+    "when": "(if(flip, mod(five - 8, 12), mod(8 - five, 12)) >= 2) * (if(flip, mod(five - 8, 12), mod(8 - five, 12)) <= extra + 1)",
+    "opacity": "lit",
+    "glow": "lit",
+    "color": "#2f7bff"
+   },
+   {
+    "change": "led8",
+    "when": "is(five, 8)",
+    "opacity": "lit",
+    "glow": "lit",
+    "color": "#a040ff"
+   },
+   {
+    "change": "led8",
+    "when": "is(hour, 8)",
+    "opacity": "lit",
+    "glow": "lit",
+    "color": "#ff7a18"
+   },
+   {
+    "change": "led9",
+    "when": "(if(flip, mod(five - 9, 12), mod(9 - five, 12)) >= 2) * (if(flip, mod(five - 9, 12), mod(9 - five, 12)) <= extra + 1)",
+    "opacity": "lit",
+    "glow": "lit",
+    "color": "#2f7bff"
+   },
+   {
+    "change": "led9",
+    "when": "is(five, 9)",
+    "opacity": "lit",
+    "glow": "lit",
+    "color": "#a040ff"
+   },
+   {
+    "change": "led9",
+    "when": "is(hour, 9)",
+    "opacity": "lit",
+    "glow": "lit",
+    "color": "#ff7a18"
+   },
+   {
+    "change": "led10",
+    "when": "(if(flip, mod(five - 10, 12), mod(10 - five, 12)) >= 2) * (if(flip, mod(five - 10, 12), mod(10 - five, 12)) <= extra + 1)",
+    "opacity": "lit",
+    "glow": "lit",
+    "color": "#2f7bff"
+   },
+   {
+    "change": "led10",
+    "when": "is(five, 10)",
+    "opacity": "lit",
+    "glow": "lit",
+    "color": "#a040ff"
+   },
+   {
+    "change": "led10",
+    "when": "is(hour, 10)",
+    "opacity": "lit",
+    "glow": "lit",
+    "color": "#ff7a18"
+   },
+   {
+    "change": "led11",
+    "when": "(if(flip, mod(five - 11, 12), mod(11 - five, 12)) >= 2) * (if(flip, mod(five - 11, 12), mod(11 - five, 12)) <= extra + 1)",
+    "opacity": "lit",
+    "glow": "lit",
+    "color": "#2f7bff"
+   },
+   {
+    "change": "led11",
+    "when": "is(five, 11)",
+    "opacity": "lit",
+    "glow": "lit",
+    "color": "#a040ff"
+   },
+   {
+    "change": "led11",
+    "when": "is(hour, 11)",
+    "opacity": "lit",
+    "glow": "lit",
+    "color": "#ff7a18"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "title": "Read the time",
+   "duration": "12 s",
+   "expect": [
+    "design stays upright"
+   ],
+   "readouts": [
+    {
+     "name": "Time shown",
+     "text": "{mod(floor(clock / 60 min) + 11, 12) + 1}:{floor(mod(clock / 1 min, 60) / 10)}{mod(round(clock / 1 min), 10)}"
+    }
+   ],
+   "inputs": [
+    "48 mm <= led_ring.od <= 51 mm"
+   ],
+   "sliders": [
+    {
+     "name": "Minutes past 12",
+     "id": "clock",
+     "range": [
+      "0 min",
+      "719 min"
+     ],
+     "value": "612 min",
+     "step": "1 min",
+     "shownAs": "time (min)"
+    }
+   ],
+   "steps": [
+    {
+     "t": "1.2 s",
+     "for": "0.4 s",
+     "push": [
+      "pad6",
+      0,
+      0,
+      "0.2 mm"
+     ],
+     "force": [
+      0,
+      0,
+      "-1 N"
+     ],
+     "button": "Touch to wake"
+    }
+   ]
+  }
+ ]
+}

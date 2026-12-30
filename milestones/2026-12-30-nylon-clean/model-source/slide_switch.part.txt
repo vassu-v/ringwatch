@@ -1,0 +1,14 @@
+partdown 3
+part "Slide switch" {
+  mass 0.5 g
+  color "#b9bdc2"
+  bought
+  designation "SS-12D00 slide switch, 3 mm lever"
+  // rough: body 8.6 x 3.7 x 3.5 is typical for this type
+  sketch plan on xy(-9.4 mm) { body = rect(8.6 mm, 3.7 mm) }
+  body = extrude(plan, 3.5 mm, down: true)
+  sketch lever_plan on xy(-9.4 mm) { lever = rect(1.5 mm, 1.5 mm, center: [1 mm, 0]) }
+  lever = extrude(lever_plan, 3 mm)
+  color lever "#2c2f33"
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
