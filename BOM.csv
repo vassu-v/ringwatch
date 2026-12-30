@@ -1,0 +1,18 @@
+Part,Quantity needed,Pack quantity,Price INR,Buy link,Notes
+WS2812 12-LED ring 50 mm,1,1,167,https://www.amazon.in/xcluma-WS2812-12-Bit-outer-inner/dp/B0974Y8NMR,
+ESP32-S3 SuperMini,1,1,599,https://www.amazon.in/RoboThings-ESP32-S3-Supermini-Bluetooth-Electronics/dp/B0HP87CTH8,must have B+ and B- pads
+LiPo 502030 250 mAh,1,1,330,https://www.amazon.in/KP-502030-Rechargeable-Battery-Bluetooth/dp/B09Q65HB5J,ask seller if it has a protection board
+AO3400 MOSFET SOT-23,1,3,74,https://www.amazon.in/AO3400-N-Channel-MOSFET-SMD-SOT-23-Package/dp/B09P1NZX65,
+Slide switch SS12D00,1,5,56,https://www.amazon.in/slide-switch-3-pin/s?k=slide+switch+3+pin,"search link, no single product page found at this price"
+Button 3 x 6 x 5 mm,1,10,399,https://www.amazon.in/smd-tactile-push-button-switch/s?k=smd+tactile+push+button+switch,"search link, no single product page found at this price"
+Fuse 200 mA resettable PPTC,1,10,249,https://www.amazon.in/pptc-fuse/s?k=pptc+fuse,"search link, no single product page found at this price"
+"Resistor kit (need 100, 330, 100k)",5,kit,235,https://www.amazon.in/Kinds-Value-Resistor-Assortment-electronic/dp/B08WKJPY5M,check the kit has these values
+Copper tape 20 mm (touch pads),4,roll,519,https://www.amazon.in/HASTHIP%C2%AE-Wrapping-Ainsulating-Self-Adhesive-Conductive/dp/B0DW8KVY5X,
+Kapton tape,1,roll,194,https://www.amazon.in/Aadvay-Enterprises-Polyamide-Resistant-Temperature/dp/B0968LHV6W,
+Alpine loop strap,1,1,349,https://www.amazon.in/Matrix-Accessorize-Alpine-Adjustable-Replacement/dp/B0HLW4RZZY,
+M2 x 8 countersunk Allen screws,6,10,40,https://onlyscrews.in/products/m2-x-8mm-hex-allen-csk-high-tensile10-9-black-oxide-screw-dia-2mm-length-8mm,
+47 uF capacitor 1210,1,1,124,https://www.lioncircuits.com/parts/1210X476K100CT,
+30 AWG silicone wire,1,length,137,https://robu.in/product-category/wires-and-cables/silicone-wires/,category link
+Case print white SLS nylon (3Ding quote 30 Dec 2026 ref 3DPS-573449568),1,1,2360,https://3ding.in/print/,"part Rs 1304, SLS minimum Rs 2000, GST 18% Rs 360, shipping free, ships in 4 to 5 days"
+Shipping,-,-,0,,"free for case print quote, extra for other parts, not included in total"
+Total,,,5832,,
