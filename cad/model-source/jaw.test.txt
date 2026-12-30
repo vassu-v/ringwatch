@@ -1,0 +1,49 @@
+{
+ "title": "Clamp jaw",
+ "format": "5.163",
+ "target": 2,
+ "body": "lid_battery",
+ "inputs": ["40 N"],
+ "partMaterial": "PA12",
+ "madeFor": {
+  "loads": "source=d18gzcx42166136261;axis=z;parts=15eu0,6,3 7zqun,1,0 991gl,1,0 akg7d,1,0 bpv4o,1,1 f7v1o,1,0 hqe2v,2,0 jsv6a,1,0 p1bpw,2,1 pvtci,2,0 qnuvs,1,1 rx1h8,1,0 xl76m,1,0 yk7b0,1,1;15eu0:contact=-17.7,17.7,-14.197,-1.797,10.603,-10.6,1.8,14.2 24.533,40.256,34.408,34.408,34.408,40.256,40.256,40.256 -32.886,-0.182,-27.185,-27.185,-27.185,-21.067,-21.067,-21.067;bpv4o:contact=-17.7,17.7,-16,16 24.533,40.256,28.895,40.256 -32.886,-0.182,-21.342,-0.3;p1bpw:contact=-17.7,17.7,-17.45,17.45 24.533,40.256,24.533,40.256 -32.886,-0.182,-32.886,-26.047;qnuvs:contact=-17.7,17.7,-17.7,17.7 24.533,40.256,24.533,40.256 -32.886,-0.182,-32.424,-0.182;yk7b0:contact=-17.7,17.7,13.7,17.7 24.533,40.256,25.202,31.566 -32.886,-0.182,-1.398,-0.182;qnuvs:material=PA12;15eu0:material=304 stainless;p1bpw:material=Woven polyester;40 N @  @ 40=40;qnuvs:layout=5270,0,0,0,-10.4,35.4,15.7,32.7;p1bpw:layout=3090,22.1,0,0,-37.1,35.4,15.7,32.7;#=ij76b3",
+  "touches": "0=1;0:qnuvs=1;0:15eu0=1;0:p1bpw=0.46;1=1;1:qnuvs=1;1:bpv4o=0.58;2=1;2:qnuvs=1;2:p1bpw=1",
+  "strength": "formed=",
+  "answer": "source=d18gzcx42166136261;axis=z;solid=728171633;strength=2194029291;up=[0,0,1];asked=764294901;seconds=18"
+ },
+ "partBox": [
+  [-17.7,24.53,-32.89],
+  [17.7,40.26,-0.18]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": "60 s",
+ "temperature": "35 °C",
+ "clamps": [
+  {
+   "name": "Clamp screws",
+   "faces": [
+    "jaw_holes hole [0,-0.94,-0.34] from [-13.6,35.36,-26.35] to [-11.2,37.74,-23.53] 0t7z-iftg-184-76b6-ldu0-@gcm1",
+    "jaw_holes hole [0,-0.94,-0.34] from [-1.2,35.36,-26.35] to [1.2,37.74,-23.53] 0t7z-dc02-184-kziz-gzoh-@m5fm",
+    "jaw_holes hole [0,-0.94,-0.34] from [11.2,35.36,-26.35] to [13.6,37.74,-23.53] 0t7z-ncp4-184-gzoh-ldu0-@jbxn"
+   ]
+  },
+  {
+   "name": "Tongue on its stops",
+   "faces": [
+    "tongue flat [0,0.94,0.34] from [-6.5,27.67,-3] to [6.5,28.7,-0.18] 0t7z-lpm3-106-@ogb2"
+   ],
+   "rests": true
+  }
+ ],
+ "forces": [
+  {
+   "name": "Lug on the jaw",
+   "faces": [
+    "layer flat [0,0.92,0.39] from [-13.8,39.24,-30.72] to [13.8,40.26,-28.32] 0t7z-vjh7-109-4y5b-2ol1-@9gc9"
+   ],
+   "force": [0,"-37.6 N","-13.7 N"],
+   "supports": false
+  }
+ ]
+}

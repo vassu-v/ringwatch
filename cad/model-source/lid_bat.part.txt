@@ -1,0 +1,71 @@
+partdown 3
+part "Battery lid" {
+  material "PA12"
+  color "#b9ae9b"
+  made by print(process: "SLS")
+  or made by print(walls: 4, infill: 60), material "PETG"
+
+  param gap = 0.25 mm in 0.15..0.4 mm "Gap to the body, each side"
+
+  // why: cut from the same outside as the body, so the skin runs on without a step
+  outside = import("outer.part")
+  // The arch's middle line: straight for `flat`, a bend of radius `r`, then straight again at `lean`
+  let lean = 70 deg
+  let flat = 17 mm
+  let r = 16.1 mm
+  let t = 5.05 mm
+  let c = cos(lean)
+  let s = sin(lean)
+  let turned = flat + r * lean / 1 rad
+  let long = 66 mm
+  let high = 6.5 mm
+  let q = formula(u, is: min(lean, max(0 deg, (abs(u) - flat) / r * 1 rad)))
+  let past = formula(u, is: max(0 mm, abs(u) - turned))
+  let g = formula(u, is: u / max(0.001 mm, abs(u)))
+  let mid_y = formula(u, is: g(u) * (min(abs(u), flat) + r * sin(q(u)) + past(u) * c))
+  let mid_z = formula(u, is: high - r * (1 - cos(q(u))) - past(u) * s)
+  // Thins toward the strap, and rounds off at the very end
+  let ease = formula(w, is: w * w * (3 - 2 * w))
+  let near = formula(u, is: 1 - min(1, (long - abs(u)) / 1.2 mm))
+  let lip = formula(u, is: 1.2 mm * (1 - sqrt(max(0, 1 - near(u) * near(u)))))
+  let half_t = formula(u, is: t - 0.45 mm * ease(min(1, max(0, (abs(u) - 54 mm) / 11 mm))) - lip(u))
+  let half_w = formula(u, is: 19.2 mm + 0.35 mm * ease(min(1, max(0, (abs(u) - 53 mm) / 9 mm))) - lip(u))
+  // Inside a side: x across, y toward the strap, z from the lid's inner face to the outer skin
+  let end_y = flat + r * s
+  let end_z = high - r * (1 - c)
+  let deep = 3.45 mm
+  frame seat = place(origin: [0, end_y - deep * s + 1 mm * c, end_z - deep * c - 1 mm * s], z: [0, s, c], x: [1, 0, 0])
+  frame unused = place(origin: [0, deep * s - end_y - 1 mm * c, end_z - deep * c - 1 mm * s], z: [0, -s, c], x: [-1, 0, 0])
+  // A point in the bend, `a` round it and `o` from its centre
+  let turn_z = high - r
+  let bow = formula(a, o, k, is: [k * (flat + o * sin(a)), turn_z + o * cos(a)])
+
+  // Keeps the 1.4 thick skin of this side
+  let at = formula(a, d, is: [1 * (end_y - deep * s + d * s + (a + 1 mm) * c), end_z - deep * c + d * c - (a + 1 mm) * s])
+  let nose = 22.5 mm
+  sketch layer_plan on yz { layer = path(bow(27 deg, 7 mm, 1), line(bow(27 deg, 12.65 mm, 1)), arc(bow(lean, 12.65 mm, 1), through: bow(48 deg, 12.65 mm, 1)), line(at(17 mm, 0 mm)), line(at(17 mm, 1.3 mm)), line(at(nose + 0.3 mm, 1.3 mm)), line(at(nose + 1.7 mm, deep - 1.6 mm)), line(at(nose + 4.3 mm, deep - 1.47 mm)), line(at(nose + 4.7 mm, 1.3 mm)), line(at(nose + 8 mm, 1.3 mm)), line(at(nose + 8 mm, -6 mm)), line(bow(lean, 7 mm, 1)), arc(bow(27 deg, 7 mm, 1), through: bow(48 deg, 7 mm, 1))) }
+  layer = cut(layer_plan, outside: true)
+  // Wide over the bay, narrower in the bend
+  sketch shape_plan on seat {
+    wide = rect(32.7 mm, 23.2 mm, center: [0 mm, 6.85 mm], corner: 2.6 mm)
+    clamp = rect(35.4 mm, 20 mm, center: [0, 27.25 mm])
+  }
+  shape = cut(shape_plan, outside: true)
+  // The jaw's raised lip fits between the closed ends of the lug's bed
+  sketch lip_plan on seat { sides = rect(80 mm, 30 mm, center: [0, 32 mm]) - rect(27.6 mm, 90 mm, center: [0, 20 mm]) }
+  lip_sides = cut(lip_plan, from: -6 mm, depth: 4.6 mm)
+  // Thicker along both edges, where the skin rounds away
+  sketch edge_plan on seat { edges_in = rect(32.7 mm, 23.2 mm, center: [0, 6.85 mm], corner: 2.6 mm) - rect(32.7 mm - 6.4 mm, 60 mm, center: [0, 0]) - rect(60 mm, 10 mm, center: [0, 21 mm]) }
+  edge_strips = extrude(edge_plan, 1.05 mm, from: -0.45 mm)
+  // Tongue that tucks under the bend's inner wall, so this end needs no screw
+  sketch tongue_plan on seat { tongue = rect(13 mm, 3 mm, center: [0 mm, -4.7 mm]) }
+  tongue = extrude(tongue_plan, 1.05 mm, from: -0.45 mm)
+  // Three M2 screws pull the jaw onto the strap's lug. The jaw leaves a gap to the body, so it always bites first
+  frame jaw_skin = place(origin: [0, 1 * (end_y - (deep + 1.15 mm) * s + 1 mm * c), end_z - (deep + 1.15 mm) * c - 1 mm * s], z: [0, -1 * s, -c], x: [1, 0, 0])
+  jaw_holes = hole(jaw_skin, at: [[-12.4 mm, -20.1 mm], [0, -20.1 mm], [12.4 mm, -20.1 mm]], d: 2.4 mm, countersink_d: 4 mm)
+  frame jaw_a = place(origin: [-12.4 mm, 1 * (end_y - (deep + 1.15 mm) * s + 21.1 mm * c), end_z - (deep + 1.15 mm) * c - 21.1 mm * s], z: [0, -1 * s, -c], x: [1, 0, 0])
+  frame jaw_b = place(origin: [0, 1 * (end_y - (deep + 1.15 mm) * s + 21.1 mm * c), end_z - (deep + 1.15 mm) * c - 21.1 mm * s], z: [0, -1 * s, -c], x: [1, 0, 0])
+  frame jaw_c = place(origin: [12.4 mm, 1 * (end_y - (deep + 1.15 mm) * s + 21.1 mm * c), end_z - (deep + 1.15 mm) * c - 21.1 mm * s], z: [0, -1 * s, -c], x: [1, 0, 0])
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [-19.2 mm, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
+}

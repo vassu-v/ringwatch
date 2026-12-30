@@ -1,0 +1,11 @@
+partdown 3
+part "LED power parts" {
+  mass 0.3 g
+  color "#2c2f33"
+  bought
+  designation "AO3400 MOSFET, 47 uF 1210 capacitor, 330R, 100R and 100k resistors"
+  // rough: on an 8 x 11 scrap of 0.8 to 1.6 perfboard, wrapped in Kapton
+  sketch plan on xy(1.6 mm) { bundle = rect(8 mm, 11 mm, center: [11.6 mm, 10 mm], corner: 1 mm) }
+  bundle = extrude(plan, 4.1 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

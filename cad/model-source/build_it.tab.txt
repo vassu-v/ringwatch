@@ -1,0 +1,1564 @@
+{
+ "title": "Build it",
+ "about": "One nylon print, then solder and test on the bench, then close it up",
+ "show": "build",
+ "format": "4.163",
+ "inputs": [
+  "0.8 mm <= face.skin <= 1.4 mm",
+  "35.4 mm <= body.lug_w <= 36.4 mm"
+ ],
+ "tools": [
+  "Soldering iron with a fine tip",
+  "Multimeter",
+  "Calipers",
+  "Tweezers",
+  "Wire cutters and scissors",
+  "1.3 mm L-shaped hex key, for the M2 screws",
+  "USB-C data cable",
+  "Computer with the Ringwatch project",
+  "Small paintbrush"
+ ],
+ "buy": [
+  {
+   "name": "30 AWG silicone wire, red, black, blue and yellow",
+   "note": "About 1.5 m of each. It is about 0.8 mm across"
+  },
+  {
+   "name": "Copper foil tape, 20 mm wide or more",
+   "note": "Better than aluminium foil here, because it takes solder"
+  },
+  {
+   "name": "0.5 mm solder and flux"
+  },
+  {
+   "name": "Kapton tape, 10 mm wide"
+  },
+  {
+   "name": "Heat-shrink tube, 1.5 mm and 6 mm"
+  },
+  {
+   "name": "Thin double-sided tape"
+  },
+  {
+   "name": "Hot glue stick"
+  },
+  {
+   "name": "Scrap of thin perfboard, 8 × 11 mm"
+  },
+  {
+   "name": "Soft foam sheet, 2 mm",
+   "note": "A small piece to stop the battery rattling"
+  },
+  {
+   "name": "Soft foam tape, 1 mm, sticky one side",
+   "note": "Small shims that hold the board, button and switch. They peel off and can be replaced"
+  },
+  {
+   "name": "B-7000 glue",
+   "note": "For the face. Not super glue, which can fog and crack"
+  },
+  {
+   "name": "Neutral-cure silicone, a small tube",
+   "note": "Seals the lids against sweat and peels off again. Not the kind that smells of vinegar"
+  },
+  {
+   "name": "Acrylic paint, orange and sand, and a clear matt coat"
+  },
+  {
+   "name": "Rubber sheet or cycle inner tube, about 0.5 mm",
+   "note": "Strips for the strap clamps, if your strap's metal end is loose"
+  },
+  {
+   "name": "Old plastic card",
+   "note": "Shims about 0.8 mm thick, for the push button"
+  }
+ ],
+ "before": [
+  {
+   "title": "Order the right versions",
+   "note": "Ring, 50 mm: amazon.in/dp/B0974Y8NMR\nBoard: amazon.in/dp/B0HP87CTH8. Photos must show B+ and B− pads.\nMOSFET: amazon.in/dp/B09P1NZX65\nCell, 502030 with protection board: probots.co.in\nButton: 3 × 6 × 5 mm, two pins. Not 6 × 6.\nStrap: Alpine-loop style, 42/44/45/49 mm size.",
+   "do": "laptop"
+  },
+  {
+   "title": "Measure your parts",
+   "note": "There's only one print, so wait until the parts are here.\nRing: 48 to 50.5 mm outside, 34.5 to 36 mm inside, up to 3.8 mm thick.\nBoard: up to 24 × 18.6 mm. USB socket up to 3.5 mm tall.\nCell: up to 32.5 × 21 × 5.7 mm.\nStrap's metal end: up to 36 mm long and 3.5 mm thick.\nIf one is bigger, change the model before you order."
+  },
+  {
+   "title": "Load the watch program",
+   "note": "Plug in only the bare board.\nIn the Ringwatch folder run:\npy -3.10 -m platformio run -e supermini -t upload\nOnce a battery is fitted, slide the switch off before every upload.",
+   "do": "laptop"
+  },
+  {
+   "title": "Order the one print",
+   "note": "One order: body, face and both lids, in white SLS or MJF nylon, PA12.\nAsk for no dye and no smoothing, because smoothing changes the fits.\nAsk them to blow all powder out of the sides and screw holes.\nThe combined file has all four parts laid out together."
+  }
+ ],
+ "making": [
+  {
+   "parts": [
+    "pad_shoulder.part",
+    "pad_side.part"
+   ],
+   "inputs": [
+    "method = Cut"
+   ],
+   "steps": [
+    {
+     "title": "Cut four foil pads",
+     "note": "Two pieces of copper tape for the bends, each 14 × 7 mm.\nTwo for the round centre, each 15 × 5 mm.",
+     "do": {
+      "tool": "scissors",
+      "on": "outline"
+     }
+    },
+    {
+     "title": "Fold the pads to shape",
+     "note": "All four only curve gently, to follow the wall they stick to.\nLeave the backing paper on for now.",
+     "do": {
+      "tool": "hand",
+      "does": "bend"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "title": "Clean and paint the print",
+   "note": "Clear every screw hole with a 1.7 mm drill bit held in your fingers.\nPaint the two thorns, and the raised ring and its twelve hour marks on the face, orange. A 1 mm brush does the marks, and the groove beside them stops the paint, and the case sand.\nLeave the rest of the face bare white, as the light shines through it.\nNo paint inside, in the strap beds or on the glue faces. Seal the paint with the clear coat.",
+   "do": {
+    "tool": "brush",
+    "on": "body.thorn_bat"
+   },
+   "show": [
+    "body",
+    "face"
+   ]
+  },
+  {
+   "title": "Build the LED power switch",
+   "note": "Use a 8 × 11 mm scrap of thin perfboard.\nMOSFET, two legs toward you: left is gate, right is source, far leg is drain.\n100 kΩ from gate to source. One end of 100 Ω to gate.\nCapacitor + to a red wire, − to source.\nThe 330 Ω sits alone, for the ring's data wire.\nWrap it all in Kapton.",
+   "do": {
+    "tool": "soldering_iron",
+    "at": [
+     [
+      "-10 mm",
+      "-37.5 mm",
+      "-10.5 mm"
+     ],
+     [
+      "-13 mm",
+      "-38 mm",
+      "-12.5 mm"
+     ]
+    ],
+    "body": "driver",
+    "from": "-y"
+   },
+   "show": [
+    "driver"
+   ]
+  },
+  {
+   "title": "Wire it to the board",
+   "note": "First look at the board's BOOST jumper with a magnifier. It must be open. Bridged, it charges at 300 mA, too much for this cell.\nGo by the labels printed on your board, as the pads may sit elsewhere.\n100 Ω to GPIO 7. 330 Ω to GPIO 6. Source to GND.\nCapacitor + to B+.\nKeep these wires about 30 mm long.",
+   "moves": [
+    {
+     "add": "driver",
+     "on": "esp32",
+     "from": "-x"
+    }
+   ],
+   "wires": [
+    {
+     "color": "blue",
+     "d": "0.8 mm",
+     "ends": [
+      "solder",
+      "solder"
+     ],
+     "from": [
+      [
+       "driver",
+       "8.40 mm",
+       "12.50 mm",
+       "5.70 mm"
+      ]
+     ],
+     "to": [
+      [
+       "esp32",
+       "4.56 mm",
+       "13.62 mm",
+       "5.50 mm"
+      ]
+     ]
+    },
+    {
+     "color": "green",
+     "d": "0.8 mm",
+     "ends": [
+      "solder",
+      "solder"
+     ],
+     "from": [
+      [
+       "driver",
+       "8.40 mm",
+       "10.50 mm",
+       "5.70 mm"
+      ]
+     ],
+     "to": [
+      [
+       "esp32",
+       "2.02 mm",
+       "13.62 mm",
+       "5.50 mm"
+      ]
+     ]
+    },
+    {
+     "color": "black",
+     "d": "0.8 mm",
+     "ends": [
+      "solder",
+      "solder"
+     ],
+     "from": [
+      [
+       "driver",
+       "8.40 mm",
+       "8.00 mm",
+       "5.70 mm"
+      ]
+     ],
+     "to": [
+      [
+       "esp32",
+       "4.56 mm",
+       "-1.62 mm",
+       "5.50 mm"
+      ]
+     ]
+    },
+    {
+     "color": "red",
+     "d": "0.8 mm",
+     "ends": [
+      "solder",
+      "solder"
+     ],
+     "from": [
+      [
+       "driver",
+       "8.40 mm",
+       "9.20 mm",
+       "5.70 mm"
+      ]
+     ],
+     "to": [
+      [
+       "esp32",
+       "-15.60 mm",
+       "4.60 mm",
+       "5.50 mm"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Add the slide switch",
+   "note": "Middle leg to the red B+ joint.\nOne outer leg stays free for the battery's red wire.\nClip off the other outer leg.\nCover the legs with heat-shrink.\nLeave its wires 60 mm long: it goes into the case before the board.",
+   "moves": [
+    {
+     "add": "slide_switch",
+     "on": "driver",
+     "from": "-x"
+    }
+   ],
+   "wires": [
+    {
+     "color": "red",
+     "d": "0.8 mm",
+     "ends": [
+      "solder",
+      "solder"
+     ],
+     "from": [
+      [
+       "slide_switch",
+       "-2.50 mm",
+       "0.00 mm",
+       "-12.90 mm"
+      ]
+     ],
+     "to": [
+      [
+       "driver",
+       "13.50 mm",
+       "5.40 mm",
+       "5.70 mm"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Put wires on the ring",
+   "note": "Solder 200 mm wires to the ring's pads:\nred to VCC, black to GND, blue to DIN.\nDIN is the input. DOUT stays empty.\nUse short touches of the iron.",
+   "do": {
+    "tool": "soldering_iron",
+    "at": [
+     [
+      "-4 mm",
+      "21.2 mm",
+      "5.2 mm"
+     ],
+     [
+      "0 mm",
+      "21.2 mm",
+      "5.2 mm"
+     ],
+     [
+      "4 mm",
+      "21.2 mm",
+      "5.2 mm"
+     ]
+    ],
+    "body": "led_ring",
+    "from": "-z"
+   },
+   "show": [
+    "led_ring"
+   ]
+  },
+  {
+   "title": "Put wires on the pads and button",
+   "note": "One 200 mm yellow wire to each pad, on the side without glue. Label them 12, 3, 6 and 9.\nTwo wires to the button, on legs that join only when you press it.",
+   "show": [
+    "foil_sides",
+    "foil_shoulders",
+    "button"
+   ],
+   "do": [
+    {
+     "tool": "soldering_iron",
+     "at": [
+      [
+       "28.9 mm",
+       "0 mm",
+       "5 mm"
+      ]
+     ],
+     "body": "foil_sides[0]",
+     "from": "-x"
+    },
+    {
+     "tool": "soldering_iron",
+     "at": [
+      [
+       "18.40 mm",
+       "35.03 mm",
+       "-9.89 mm"
+      ],
+      [
+       "18.40 mm",
+       "35.80 mm",
+       "-14.22 mm"
+      ]
+     ],
+     "body": "button",
+     "from": "-x"
+    }
+   ]
+  },
+  {
+   "title": "Test everything on the bench",
+   "note": "No battery yet. Tack these on lightly:\nring red to 5V, ring blue to the 330 Ω, ring black to the MOSFET drain.\nPads 12, 3, 6, 9 to GPIO 1, 2, 4, 5.\nButton to GPIO 8 and GND.\nPlug in USB. Send d in the serial monitor and touch each pad.\nThe ring must light and all four readings must move.\nLay the white face over the ring, to see that the light comes through.",
+   "do": "laptop",
+   "show": [
+    "esp32",
+    "led_ring",
+    "foil_sides",
+    "foil_shoulders",
+    "button"
+   ]
+  },
+  {
+   "title": "Unplug and free the wires",
+   "note": "Unplug USB first.\nLift off only the tacked ends: ring, pads and button.\nRing red must never go back to 5V. From now on it belongs on B+.",
+   "do": {
+    "tool": "soldering_iron",
+    "at": [
+     [
+      "15.13 mm",
+      "-37.92 mm",
+      "-19.35 mm"
+     ],
+     [
+      "12.59 mm",
+      "-37.92 mm",
+      "-19.35 mm"
+     ],
+     [
+      "7.51 mm",
+      "-37.92 mm",
+      "-19.35 mm"
+     ],
+     [
+      "4.97 mm",
+      "-37.92 mm",
+      "-19.35 mm"
+     ],
+     [
+      "-0.11 mm",
+      "-35.27 mm",
+      "-4.35 mm"
+     ]
+    ],
+    "body": "esp32",
+    "from": "+y"
+   },
+   "show": [
+    "esp32"
+   ]
+  },
+  {
+   "title": "Try the strap in its clamps",
+   "note": "Do this while the case is empty.\nLay the strap's metal end in its bed, flat side first. Its ends must sit behind the two nylon hooks, with the fabric coming out between them.\nPut the lid on and tighten its three screws a little at a time.\nIf the metal end still rattles, glue a rubber strip in the bed.\nPull hard by hand, then take it all off again.",
+   "do": {
+    "tool": "hand",
+    "on": "body"
+   },
+   "show": [
+    "body",
+    "lid_battery",
+    "straps[0]"
+   ]
+  },
+  {
+   "title": "Stick in the four touch pads",
+   "note": "Reach in from the top with tweezers.\nThe two short ones go on the outer wall at 3 and 9 o'clock.\nThe two long ones go under the bends at 12 and 6, just past the wall, between the two middle webs.\nPeel, touch down one edge first, then rub flat with a cotton bud. Press out all air.\nCover the wire joints with Kapton.",
+   "moves": [
+    {
+     "add": "foil_sides",
+     "on": "body",
+     "from": "+z"
+    },
+    {
+     "add": "foil_shoulders",
+     "on": "body",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Fit the push button",
+   "note": "Go in through the 12 o'clock door, with the stem facing the side wall.\nSlide the button up round the bend, between the wall and the small rib, until the stem drops into its hole.\nPush card shims in behind it until it can't move back.\nAdd a dab of hot glue. Run its two wires round to the 6 o'clock side.",
+   "moves": [
+    {
+     "add": "button",
+     "on": "body",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Fit the slide switch",
+   "note": "Same way, through the 6 o'clock door.\nTurn the lever toward the side wall, pass it between the small ribs, then push it out through its slot.\nIt must slide both ways. Then hold its back with hot glue, clear of the lever.",
+   "moves": []
+  },
+  {
+   "title": "Lay the ring in",
+   "note": "Turn it so its first LED, next to DIN, is at 12 o'clock.\nThe ring's wires go under it, round by 3 o'clock. All four pad wires go round by 9 o'clock.\nWhere they must cross, cross them square.\nPass them all down into the 6 o'clock wing.",
+   "moves": [
+    {
+     "add": "led_ring",
+     "on": "body",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Solder the ring wires",
+   "note": "Pull the wires out through the 6 o'clock door. The board stays outside the case for all of this soldering.\nRed to B+, with the capacitor's red wire.\nBlue to the free end of the 330 Ω.\nBlack to the MOSFET's drain, not to GND.\nTrim each wire to leave about 40 mm of slack.",
+   "wires": [
+    {
+     "color": "red",
+     "d": "0.8 mm",
+     "ends": [
+      "attached",
+      "solder"
+     ],
+     "from": [
+      [
+       "led_ring",
+       "4.00 mm",
+       "21.20 mm",
+       "5.20 mm"
+      ]
+     ],
+     "to": [
+      [
+       "driver",
+       "9.60 mm",
+       "5.40 mm",
+       "5.70 mm"
+      ]
+     ],
+     "via": [
+      [
+       "5.96 mm",
+       "18.36 mm",
+       "3.20 mm"
+      ],
+      [
+       "17.44 mm",
+       "8.26 mm",
+       "3.20 mm"
+      ],
+      [
+       "17.98 mm",
+       "-7.02 mm",
+       "3.20 mm"
+      ],
+      [
+       "7.23 mm",
+       "-17.89 mm",
+       "3.20 mm"
+      ],
+      [
+       "5.50 mm",
+       "-23.20 mm",
+       "3.60 mm"
+      ],
+      [
+       "5.50 mm",
+       "-26.99 mm",
+       "4.15 mm"
+      ],
+      [
+       "-9.60 mm",
+       "-30.75 mm",
+       "0.39 mm"
+      ],
+      [
+       "-9.60 mm",
+       "-34.17 mm",
+       "-1.65 mm"
+      ],
+      [
+       "-9.60 mm",
+       "-36.68 mm",
+       "-7.97 mm"
+      ]
+     ]
+    },
+    {
+     "color": "blue",
+     "d": "0.8 mm",
+     "ends": [
+      "attached",
+      "solder"
+     ],
+     "from": [
+      [
+       "led_ring",
+       "0.00 mm",
+       "21.20 mm",
+       "5.20 mm"
+      ]
+     ],
+     "to": [
+      [
+       "driver",
+       "10.80 mm",
+       "5.40 mm",
+       "5.70 mm"
+      ]
+     ],
+     "via": [
+      [
+       "1.00 mm",
+       "19.50 mm",
+       "4.20 mm"
+      ],
+      [
+       "5.96 mm",
+       "18.36 mm",
+       "4.10 mm"
+      ],
+      [
+       "17.44 mm",
+       "8.26 mm",
+       "4.10 mm"
+      ],
+      [
+       "17.98 mm",
+       "-7.02 mm",
+       "4.10 mm"
+      ],
+      [
+       "7.23 mm",
+       "-17.89 mm",
+       "4.10 mm"
+      ],
+      [
+       "4.50 mm",
+       "-23.20 mm",
+       "3.60 mm"
+      ],
+      [
+       "4.50 mm",
+       "-26.99 mm",
+       "4.15 mm"
+      ],
+      [
+       "-10.60 mm",
+       "-30.75 mm",
+       "0.39 mm"
+      ],
+      [
+       "-10.80 mm",
+       "-34.17 mm",
+       "-1.65 mm"
+      ],
+      [
+       "-10.80 mm",
+       "-36.68 mm",
+       "-7.97 mm"
+      ]
+     ]
+    },
+    {
+     "color": "black",
+     "d": "0.8 mm",
+     "ends": [
+      "attached",
+      "solder"
+     ],
+     "from": [
+      [
+       "led_ring",
+       "-4.00 mm",
+       "21.20 mm",
+       "5.20 mm"
+      ]
+     ],
+     "to": [
+      [
+       "driver",
+       "12.00 mm",
+       "5.40 mm",
+       "5.70 mm"
+      ]
+     ],
+     "via": [
+      [
+       "-1.00 mm",
+       "20.40 mm",
+       "4.20 mm"
+      ],
+      [
+       "6.94 mm",
+       "19.08 mm",
+       "3.20 mm"
+      ],
+      [
+       "18.54 mm",
+       "8.26 mm",
+       "3.20 mm"
+      ],
+      [
+       "18.82 mm",
+       "-7.60 mm",
+       "3.20 mm"
+      ],
+      [
+       "7.60 mm",
+       "-18.82 mm",
+       "3.20 mm"
+      ],
+      [
+       "6.60 mm",
+       "-23.20 mm",
+       "3.60 mm"
+      ],
+      [
+       "6.60 mm",
+       "-26.99 mm",
+       "4.15 mm"
+      ],
+      [
+       "-11.40 mm",
+       "-30.75 mm",
+       "0.39 mm"
+      ],
+      [
+       "-12.00 mm",
+       "-34.17 mm",
+       "-1.65 mm"
+      ],
+      [
+       "-12.00 mm",
+       "-36.68 mm",
+       "-7.97 mm"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Solder the touch wires",
+   "note": "Pad 12 to GPIO 1. Pad 3 to GPIO 2.\nPad 6 to GPIO 4. Pad 9 to GPIO 5.\nKeep them away from the ring's wires.",
+   "wires": [
+    {
+     "color": "yellow",
+     "d": "0.8 mm",
+     "ends": [
+      "attached",
+      "solder"
+     ],
+     "from": [
+      [
+       "foil_shoulders[0]",
+       "0.00 mm",
+       "26.70 mm",
+       "7.20 mm"
+      ]
+     ],
+     "to": [
+      [
+       "esp32",
+       "-10.14 mm",
+       "13.62 mm",
+       "5.50 mm"
+      ]
+     ],
+     "via": [
+      [
+       "0.00 mm",
+       "25.86 mm",
+       "5.14 mm"
+      ],
+      [
+       "0.00 mm",
+       "22.60 mm",
+       "3.50 mm"
+      ],
+      [
+       "-5.00 mm",
+       "18.64 mm",
+       "3.20 mm"
+      ],
+      [
+       "-17.15 mm",
+       "8.86 mm",
+       "3.20 mm"
+      ],
+      [
+       "-18.10 mm",
+       "-6.71 mm",
+       "3.20 mm"
+      ],
+      [
+       "-7.23 mm",
+       "-17.89 mm",
+       "3.20 mm"
+      ],
+      [
+       "-4.50 mm",
+       "-23.20 mm",
+       "3.60 mm"
+      ],
+      [
+       "-4.50 mm",
+       "-26.99 mm",
+       "4.15 mm"
+      ],
+      [
+       "9.50 mm",
+       "-30.75 mm",
+       "0.39 mm"
+      ],
+      [
+       "10.14 mm",
+       "-34.03 mm",
+       "-0.85 mm"
+      ],
+      [
+       "10.14 mm",
+       "-39.51 mm",
+       "-15.90 mm"
+      ]
+     ]
+    },
+    {
+     "color": "yellow",
+     "d": "0.8 mm",
+     "ends": [
+      "attached",
+      "solder"
+     ],
+     "from": [
+      [
+       "foil_sides[0]",
+       "27.10 mm",
+       "0.00 mm",
+       "8.00 mm"
+      ]
+     ],
+     "to": [
+      [
+       "esp32",
+       "-7.60 mm",
+       "-1.62 mm",
+       "5.50 mm"
+      ]
+     ],
+     "via": [
+      [
+       "19.75 mm",
+       "7.98 mm",
+       "3.40 mm"
+      ],
+      [
+       "9.00 mm",
+       "19.30 mm",
+       "3.40 mm"
+      ],
+      [
+       "-3.53 mm",
+       "19.99 mm",
+       "4.10 mm"
+      ],
+      [
+       "-17.46 mm",
+       "10.35 mm",
+       "4.10 mm"
+      ],
+      [
+       "-19.23 mm",
+       "-6.50 mm",
+       "4.10 mm"
+      ],
+      [
+       "-7.60 mm",
+       "-18.82 mm",
+       "4.10 mm"
+      ],
+      [
+       "-3.40 mm",
+       "-23.20 mm",
+       "3.60 mm"
+      ],
+      [
+       "-3.40 mm",
+       "-26.99 mm",
+       "4.15 mm"
+      ],
+      [
+       "7.00 mm",
+       "-30.75 mm",
+       "0.39 mm"
+      ],
+      [
+       "7.60 mm",
+       "-34.03 mm",
+       "-0.85 mm"
+      ],
+      [
+       "7.60 mm",
+       "-34.44 mm",
+       "-1.96 mm"
+      ]
+     ]
+    },
+    {
+     "color": "yellow",
+     "d": "0.8 mm",
+     "ends": [
+      "attached",
+      "solder"
+     ],
+     "from": [
+      [
+       "foil_shoulders[1]",
+       "0.00 mm",
+       "26.70 mm",
+       "7.20 mm"
+      ]
+     ],
+     "to": [
+      [
+       "esp32",
+       "-5.06 mm",
+       "13.62 mm",
+       "5.50 mm"
+      ]
+     ],
+     "via": [
+      [
+       "1.50 mm",
+       "-28.70 mm",
+       "4.34 mm"
+      ],
+      [
+       "4.50 mm",
+       "-31.08 mm",
+       "0.63 mm"
+      ],
+      [
+       "5.06 mm",
+       "-34.03 mm",
+       "-0.85 mm"
+      ],
+      [
+       "5.06 mm",
+       "-39.51 mm",
+       "-15.90 mm"
+      ]
+     ]
+    },
+    {
+     "color": "yellow",
+     "d": "0.8 mm",
+     "ends": [
+      "attached",
+      "solder"
+     ],
+     "from": [
+      [
+       "foil_sides[1]",
+       "27.10 mm",
+       "0.00 mm",
+       "8.00 mm"
+      ]
+     ],
+     "to": [
+      [
+       "esp32",
+       "-2.52 mm",
+       "-1.62 mm",
+       "5.50 mm"
+      ]
+     ],
+     "via": [
+      [
+       "-20.98 mm",
+       "-3.70 mm",
+       "3.20 mm"
+      ],
+      [
+       "-18.45 mm",
+       "-10.65 mm",
+       "3.20 mm"
+      ],
+      [
+       "-13.69 mm",
+       "-16.32 mm",
+       "3.20 mm"
+      ],
+      [
+       "-7.29 mm",
+       "-20.02 mm",
+       "3.20 mm"
+      ],
+      [
+       "-2.20 mm",
+       "-23.20 mm",
+       "3.60 mm"
+      ],
+      [
+       "-2.20 mm",
+       "-26.99 mm",
+       "4.15 mm"
+      ],
+      [
+       "2.40 mm",
+       "-30.75 mm",
+       "0.39 mm"
+      ],
+      [
+       "2.52 mm",
+       "-34.03 mm",
+       "-0.85 mm"
+      ],
+      [
+       "2.52 mm",
+       "-34.44 mm",
+       "-1.96 mm"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Solder the button wires",
+   "note": "One wire to GPIO 8, the other to GND.",
+   "wires": [
+    {
+     "color": "green",
+     "d": "0.8 mm",
+     "ends": [
+      "attached",
+      "solder"
+     ],
+     "from": [
+      [
+       "button",
+       "-1.60 mm",
+       "0.00 mm",
+       "-11.30 mm"
+      ]
+     ],
+     "to": [
+      [
+       "esp32",
+       "-12.68 mm",
+       "13.62 mm",
+       "5.50 mm"
+      ]
+     ],
+     "via": [
+      [
+       "12.90 mm",
+       "30.16 mm",
+       "-1.38 mm"
+      ],
+      [
+       "9.00 mm",
+       "29.87 mm",
+       "-0.92 mm"
+      ],
+      [
+       "7.00 mm",
+       "25.44 mm",
+       "3.90 mm"
+      ],
+      [
+       "9.53 mm",
+       "17.92 mm",
+       "3.60 mm"
+      ],
+      [
+       "19.31 mm",
+       "6.27 mm",
+       "3.60 mm"
+      ],
+      [
+       "18.82 mm",
+       "-7.60 mm",
+       "3.60 mm"
+      ],
+      [
+       "10.15 mm",
+       "-17.58 mm",
+       "3.60 mm"
+      ],
+      [
+       "7.60 mm",
+       "-23.20 mm",
+       "3.60 mm"
+      ],
+      [
+       "7.60 mm",
+       "-26.99 mm",
+       "4.15 mm"
+      ],
+      [
+       "12.68 mm",
+       "-34.03 mm",
+       "-0.85 mm"
+      ],
+      [
+       "12.68 mm",
+       "-39.51 mm",
+       "-15.90 mm"
+      ]
+     ]
+    },
+    {
+     "color": "black",
+     "d": "0.8 mm",
+     "ends": [
+      "attached",
+      "solder"
+     ],
+     "from": [
+      [
+       "button",
+       "1.60 mm",
+       "0.00 mm",
+       "-11.30 mm"
+      ]
+     ],
+     "to": [
+      [
+       "esp32",
+       "-12.68 mm",
+       "-1.62 mm",
+       "5.50 mm"
+      ]
+     ],
+     "via": [
+      [
+       "12.90 mm",
+       "30.98 mm",
+       "-0.87 mm"
+      ],
+      [
+       "9.00 mm",
+       "30.66 mm",
+       "-0.38 mm"
+      ],
+      [
+       "7.00 mm",
+       "25.95 mm",
+       "4.72 mm"
+      ],
+      [
+       "9.72 mm",
+       "18.28 mm",
+       "3.60 mm"
+      ],
+      [
+       "19.69 mm",
+       "6.40 mm",
+       "3.60 mm"
+      ],
+      [
+       "19.19 mm",
+       "-7.75 mm",
+       "3.60 mm"
+      ],
+      [
+       "10.35 mm",
+       "-17.93 mm",
+       "3.60 mm"
+      ],
+      [
+       "8.60 mm",
+       "-23.20 mm",
+       "3.60 mm"
+      ],
+      [
+       "8.60 mm",
+       "-26.99 mm",
+       "4.15 mm"
+      ],
+      [
+       "12.68 mm",
+       "-34.03 mm",
+       "-0.85 mm"
+      ],
+      [
+       "12.68 mm",
+       "-34.44 mm",
+       "-1.96 mm"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Run the battery wires across",
+   "note": "Red to the switch's free outer leg. Black to B−.\nPass both to the 12 o'clock wing, with 60 mm to spare there.\nTape over each bare end, one at a time.",
+   "wires": [
+    {
+     "color": "red",
+     "d": "0.8 mm",
+     "ends": [
+      "solder",
+      "solder"
+     ],
+     "from": [
+      [
+       "slide_switch",
+       "2.50 mm",
+       "0.00 mm",
+       "-12.90 mm"
+      ]
+     ],
+     "to": [
+      [
+       "11.50 mm",
+       "31.50 mm",
+       "1.00 mm"
+      ]
+     ],
+     "via": [
+      [
+       "-9.80 mm",
+       "-28.53 mm",
+       "2.34 mm"
+      ],
+      [
+       "-8.60 mm",
+       "-26.39 mm",
+       "4.33 mm"
+      ],
+      [
+       "-7.60 mm",
+       "-22.60 mm",
+       "4.60 mm"
+      ],
+      [
+       "-6.94 mm",
+       "-19.08 mm",
+       "4.90 mm"
+      ],
+      [
+       "-18.64 mm",
+       "-8.04 mm",
+       "4.90 mm"
+      ],
+      [
+       "-18.64 mm",
+       "8.04 mm",
+       "4.90 mm"
+      ],
+      [
+       "-6.94 mm",
+       "19.08 mm",
+       "4.90 mm"
+      ],
+      [
+       "-6.00 mm",
+       "23.00 mm",
+       "4.60 mm"
+      ],
+      [
+       "-2.00 mm",
+       "27.11 mm",
+       "4.32 mm"
+      ],
+      [
+       "9.00 mm",
+       "30.38 mm",
+       "2.44 mm"
+      ]
+     ]
+    },
+    {
+     "color": "black",
+     "d": "0.8 mm",
+     "ends": [
+      "solder",
+      "solder"
+     ],
+     "from": [
+      [
+       "esp32",
+       "-15.60 mm",
+       "7.60 mm",
+       "5.50 mm"
+      ]
+     ],
+     "to": [
+      [
+       "8.50 mm",
+       "31.50 mm",
+       "1.00 mm"
+      ]
+     ],
+     "via": [
+      [
+       "12.50 mm",
+       "-37.80 mm",
+       "-11.18 mm"
+      ],
+      [
+       "11.60 mm",
+       "-34.03 mm",
+       "-0.85 mm"
+      ],
+      [
+       "10.50 mm",
+       "-30.18 mm",
+       "1.46 mm"
+      ],
+      [
+       "9.60 mm",
+       "-26.99 mm",
+       "4.15 mm"
+      ],
+      [
+       "8.80 mm",
+       "-22.00 mm",
+       "4.90 mm"
+      ],
+      [
+       "8.66 mm",
+       "-19.46 mm",
+       "4.90 mm"
+      ],
+      [
+       "19.75 mm",
+       "-7.98 mm",
+       "4.90 mm"
+      ],
+      [
+       "19.75 mm",
+       "7.98 mm",
+       "4.90 mm"
+      ],
+      [
+       "8.66 mm",
+       "19.46 mm",
+       "4.90 mm"
+      ],
+      [
+       "7.50 mm",
+       "23.00 mm",
+       "4.80 mm"
+      ],
+      [
+       "8.00 mm",
+       "27.23 mm",
+       "4.48 mm"
+      ],
+      [
+       "10.00 mm",
+       "30.38 mm",
+       "2.44 mm"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Check for shorts, then test again",
+   "note": "Before you plug in: set the meter to resistance.\nB+ to GND must not beep or stay near 0 Ω. If it does, stop and find the fault.\nOnly then plug in USB and check pads and button again. The ring may flicker with no battery, and that's expected.\nUnplug.",
+   "do": "laptop",
+   "show": [
+    "esp32"
+   ]
+  },
+  {
+   "title": "Set the board in its side",
+   "note": "Put Kapton over the back of the board and round the power parts.\nStick 1 mm foam on the stop at the board's inner end. It takes the push when you plug in USB.\nPut the USB end into its opening first, tilted about 9°, then slide it across and lay the other end down.\nDrop the power parts in beside it. Tuck the slack into the bend.",
+   "moves": [
+    {
+     "add": "esp32",
+     "on": "body",
+     "from": "-z",
+     "slide": [
+      0,
+      "19.7 mm",
+      "-7.2 mm"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Slide the switch off",
+   "note": "Set the switch to off, and check with the meter: no connection between its red battery wire and B+.\nMark that side, so you know which way is off.",
+   "do": {
+    "tool": "hand",
+    "on": "slide_switch.lever"
+   },
+   "show": [
+    "slide_switch"
+   ]
+  },
+  {
+   "title": "Fit the battery last",
+   "note": "A shorted, pierced or reversed cell can catch fire. Work on a tile, with the switch off.\nMeter the cell to find + and −. Go by the meter, never by wire colour: the board has no protection against a reversed cell.\nJoin − to the board's B− wire and insulate it. Leave + taped over until the current check in the next step.\nNever bare both leads together. Keep the iron away from the cell.\nHold it to the outer wall with thin tape and soft foam, never hard glue.",
+   "moves": [
+    {
+     "add": "cell",
+     "on": "body",
+     "from": "-z",
+     "slide": [
+      0,
+      "-16.0 mm",
+      "-5.8 mm"
+     ]
+    }
+   ],
+   "wires": [
+    {
+     "color": "black",
+     "d": "0.8 mm",
+     "ends": [
+      "attached",
+      "solder"
+     ],
+     "from": [
+      [
+       "cell",
+       "8.50 mm",
+       "-4.00 mm",
+       "4.00 mm"
+      ]
+     ],
+     "to": [
+      [
+       "8.50 mm",
+       "31.50 mm",
+       "1.00 mm"
+      ]
+     ]
+    },
+    {
+     "color": "red",
+     "d": "0.8 mm",
+     "ends": [
+      "attached",
+      "solder"
+     ],
+     "from": [
+      [
+       "cell",
+       "11.50 mm",
+       "-4.00 mm",
+       "4.00 mm"
+      ]
+     ],
+     "to": [
+      [
+       "11.50 mm",
+       "31.50 mm",
+       "1.00 mm"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Do the first charge in the open",
+   "note": "Off your wrist, on a tile. Stay with it.\nPut the meter, on its 10 A range, between cell + and the switch's red wire. Switch on, then plug in USB.\nIt should read about 0.10 A. Above 0.12 A, unplug and don't use that board.\nUnplug, switch off, join + to red and insulate it. Now charge it, switched on.\nEvery charge: stay nearby and unplug after about 3 hours. Never overnight or on a bed.\nHot, swollen or smelly? Unplug it and move away.",
+   "do": "timer",
+   "show": [
+    "cell"
+   ]
+  },
+  {
+   "title": "Glue the face on",
+   "note": "Check that all 12 LEDs work first.\nStick a few dots of 1 mm foam on the ring's bare edges, so it can't rattle.\nTurn the face so its longest thorn points to 12, the battery's side.\nPut a thin line of B-7000 on the outer lip and on top of the inner wall. The inner line stiffens the face.\nKeep glue off the LEDs. Leave it flat overnight.",
+   "moves": [
+    {
+     "add": "face",
+     "on": "body",
+     "from": "+z",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Lay the strap ends in",
+   "note": "Lay each metal end in its bed, with its ends behind the two hooks.\nThe strap's hook should face away from your wrist.",
+   "moves": [
+    {
+     "add": "straps[0]",
+     "on": "body",
+     "from": "-z",
+     "slide": [
+      0,
+      "-14.1 mm",
+      "-5.1 mm"
+     ]
+    },
+    {
+     "add": "straps[1]",
+     "on": "body",
+     "from": "-z",
+     "slide": [
+      0,
+      "14.1 mm",
+      "-5.1 mm"
+     ]
+    },
+    {
+     "add": "hook",
+     "on": "straps[0]",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Close both lids over them",
+   "note": "Stick 1 mm foam on the ESP32 lid's three posts.\nNo wire may cross an edge or a screw hole, and nothing may press on the cell.\nRun a thin line of silicone in the groove round each door.\nTuck the lid's tongue in under the bend, then swing the thick end down onto the strap.",
+   "moves": [
+    {
+     "add": "lid_battery",
+     "on": "body",
+     "from": "-z",
+     "slide": [
+      0,
+      "-14.1 mm",
+      "-5.1 mm"
+     ]
+    },
+    {
+     "add": "lid_esp32",
+     "on": "body",
+     "from": "-z",
+     "slide": [
+      0,
+      "14.1 mm",
+      "-5.1 mm"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Drive the six clamp screws",
+   "note": "M2 × 8 countersunk hex socket screws, three in each lid.\nUse the short arm of the 1.3 mm L-shaped hex key, as the other side is in the way.\nTighten the three in turns, a quarter turn each. Stop when the strap's end can't move: a small gap beside the lid is normal.\nNylon threads strip easily.",
+   "moves": [
+    {
+     "add": "jaws_a",
+     "on": "lid_battery",
+     "from": "-z",
+     "slide": [
+      0,
+      "-9.4 mm",
+      "-3.4 mm"
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "jaws_b",
+     "on": "lid_esp32",
+     "from": "-z",
+     "slide": [
+      0,
+      "9.4 mm",
+      "-3.4 mm"
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Pull-test it before you wear it",
+   "note": "Hang about 5 kg from the closed strap for a minute, over a bed. Check the screws again after a day, as nylon settles.\nIt isn't waterproof or sweatproof. Take it off for exercise and to charge it. Don't squeeze the sides together or sit on it.\nIf it gets wet, switch it off, open it and dry it fully. Never charge it damp.\nStop wearing it if the nylon chips or cracks, or the cell swells or gets hot.",
+   "do": {
+    "tool": "hand",
+    "on": "straps[0]"
+   },
+   "show": [
+    "body",
+    "straps[0]",
+    "straps[1]"
+   ]
+  }
+ ],
+ "flexible": [
+  "foil_sides",
+  "foil_shoulders",
+  "lid_battery",
+  "lid_esp32",
+  "esp32",
+  "driver",
+  "slide_switch",
+  "button",
+  "straps",
+  "hook"
+ ]
+}

@@ -1,0 +1,17 @@
+partdown 3
+part "ESP32-S3 SuperMini" {
+  mass 3 g
+  color "#23262b"
+  bought
+  designation "ESP32-S3 SuperMini with B+ B- battery pads, 23.5 x 18 mm"
+  // rough: heights are assumed; the outline and USB place come from a published footprint
+  sketch plan on xy(4.3 mm) { board = rect(23.5 mm, 18 mm, center: [-5.6 mm, 6 mm], corner: 1 mm) }
+  board = extrude(plan, 1.2 mm)
+  sketch usb_plan on xy(4.3 mm) { usb = rect(7.3 mm, 8.94 mm, center: [-14.9 mm, 6 mm]) }
+  usb = extrude(usb_plan, 3.2 mm, down: true)
+  usb_round = fillet(edges(usb.end, usb.side(usb.top) + usb.side(usb.bottom)), 1 mm)
+  sketch chip_plan on xy(4.3 mm) { chip = rect(7 mm, 7 mm, center: [-3.5 mm, 6 mm]) }
+  chip = extrude(chip_plan, 0.9 mm, down: true)
+  color usb "#c9ccd0"
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
