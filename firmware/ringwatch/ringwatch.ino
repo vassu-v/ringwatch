@@ -17,8 +17,7 @@
 //   Bluetooth sync                   ring flashes green
 // Serial (115200, "Newline"):  t 9:17  sets the time  |  d  toggles touch readings
 //
-// #define RW_SIM   // Wokwi build: push buttons instead of touch pads, no Bluetooth
-                    // (tools/make_wokwi.js turns this on when it builds firmware/wokwi/sketch.ino)
+// #define RW_SIM   // simulator build: push buttons instead of touch pads, no Bluetooth
 #include <Adafruit_NeoPixel.h>
 #include <WiFi.h>
 #include <esp_sleep.h>
