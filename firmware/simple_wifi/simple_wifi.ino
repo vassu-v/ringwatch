@@ -1,5 +1,5 @@
 // Ringwatch - simple Wi-Fi version
-// Gets the time from the internet and shows it on a 12 LED ring.
+// Gets the time from the internet and shows it on a 12-LED ring.
 //
 // orange = hour
 // purple = 5 minute mark
@@ -174,9 +174,9 @@ void handleBrightness() {
   handleTime();
 }
 
-// ---------- wifi ----------
-// wifi setup written and debugged with AI
-// TODO: check what happens if the wifi drops halfway
+// ---------- Wi-Fi ----------
+// Wi-Fi setup written and debugged with AI
+// TODO: check what happens if the Wi-Fi drops halfway
 
 void startWifi() {
   WiFi.mode(WIFI_STA);
