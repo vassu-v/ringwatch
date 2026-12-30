@@ -1,36 +1,48 @@
 # Ringwatch
 
-A watch that shows the time on a ring of 12 LEDs, with a hole through the middle.
+A watch I'm making that shows the time with a ring of 12 LEDs. The middle is just a hole.
 
 ![Ringwatch](docs/preview.png)
 
-- Orange LED: hour
-- Purple LED: 5 minute mark
-- Blue LEDs: extra minutes
+- orange = hour
+- purple = 5 min mark
+- blue = extra minutes
 
-It uses an ESP32-S3 SuperMini, a small LiPo battery, four touch pads and a 3D printed case.
+So 9:17 is orange on 9, purple on 3 and 2 blue ones for the extra 2 min.
 
-**This is still a design. The case has not been printed or worn yet.**
+Not printed yet, still ordering parts. Battery and charging are not tested yet either.
 
-## Files
+## What I used
 
-- `docs/bom.md`: parts and prices
-- `docs/circuit-v2.png`: circuit
-- `docs/plan.md`: what we want to change next
-- `docs/parts-and-build-v2.md`: build notes and size limits
-- `cad/print-clean/`: case files to print
-- `firmware/simple_wifi/`: simple code, time over Wi-Fi
-- `firmware/ringwatch/`: full code with touch, Bluetooth and sleep
-- `sim/face.html`: try the clock face in a browser
-- `milestones/`: saved versions
+ESP32-S3 SuperMini, WS2812 12 LED ring, small LiPo, 4 touch pads, 1 button. Case is 3D printed. Strap is bought.
 
-## Careful
+- [parts and prices](docs/parts.md)
+- [circuit](docs/circuit.png)
+- case files are in `cad/case`
 
-This is a LiPo battery on your wrist, and some problems are not fixed yet:
+## Code
 
-- Nothing limits the ring's current. A fault could make it hot enough to burn.
-- Charging may not stop by itself. Stay with it, unplug after 3 hours, never charge it overnight or on your wrist.
-- It is not sweatproof or waterproof.
-- Don't squeeze it or sit on it.
+`firmware/simple_wifi` is the easy one, it gets the time from Wi-Fi.
 
-Fixes are in `docs/plan.md`. Ask someone who knows LiPo batteries to check yours before you wear it.
+1. copy `secrets.example.h` to `secrets.h` and put your Wi-Fi name and password
+2. run `pio run -t upload` in that folder
+3. open the IP it prints in the serial monitor
+
+`/time` shows the time, `/brightness?value=40` changes brightness.
+
+If your ring is rotated, change `zeroLed` in the code or open `/zero?led=3`. That LED becomes 12 o'clock.
+
+`firmware/ringwatch` is the bigger one with touch, Bluetooth and sleep.
+
+`sim/face.html` shows the face in a browser.
+
+## To do
+
+- [ ] add a small fuse for the ring
+- [ ] turn the ring off while charging
+- [ ] print the case
+- [ ] put it all together
+
+## Credits
+
+Claude helped a lot with designing the 3D model. A friend helped too.
