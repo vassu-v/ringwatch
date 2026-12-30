@@ -1,7 +1,7 @@
 // Ringwatch v1 firmware: time-only face on a 12-LED NeoPixel ring, dim always-on,
 // 4 touch pads for rotation, Bluetooth time sync.
 // Boards: ESP32 DevKit (desk testing), ESP32-S3 DevKit, ESP32-S3 SuperMini (the watch).
-// Wiring: docs/desk-setup.md and docs/wiring-supermini.svg
+// Wiring: docs/circuit.png
 //
 // How it runs
 //   Asleep (most of the time): chip in deep sleep, ring keeps showing a DIM face on its own.

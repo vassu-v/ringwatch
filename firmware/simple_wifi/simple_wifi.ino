@@ -5,6 +5,8 @@
 // purple = 5 minute mark
 // blue   = extra minutes (0 to 4)
 //
+// Written with help from AI. It compiles but I have not tried it on the real watch yet.
+//
 // Copy secrets.example.h to secrets.h and put your Wi-Fi name and password in it.
 
 #include <WiFi.h>
@@ -23,9 +25,9 @@
 int zeroLed = 0;
 
 // Set to false if the LEDs on your ring count anticlockwise.
-bool clockwise = true;
+bool clockwise = true;    // not checked yet which way mine goes
 
-int brightness = 40;
+int brightness = 40;                      // just a guess, check on the real ring
 const int MAX_BRIGHTNESS = 80;            // keeps the current and heat low
 
 const long TIME_ZONE = 5.5 * 3600;        // India is UTC +5:30
@@ -121,6 +123,7 @@ bool timeIsSet() {
 }
 
 // ---------- web api ----------
+// AI helped with this part
 
 // GET /time  ->  {"time":"09:17","zeroLed":0,"brightness":40}
 void handleTime() {
@@ -172,6 +175,8 @@ void handleBrightness() {
 }
 
 // ---------- wifi ----------
+// wifi setup written and debugged with AI
+// TODO: check what happens if the wifi drops halfway
 
 void startWifi() {
   WiFi.mode(WIFI_STA);
@@ -220,6 +225,7 @@ void loop() {
   if (serverStarted) server.handleClient();
 
   // turn Wi-Fi off after 5 minutes, but only once we have the time
+  // TODO: check how much battery this really saves
   if (wifiOn && timeIsSet() && millis() - wifiStart > WIFI_ON_TIME) stopWifi();
   if (!wifiOn && digitalRead(BUTTON_PIN) == LOW) startWifi();
 
