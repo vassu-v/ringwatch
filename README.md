@@ -18,6 +18,7 @@ ESP32-S3 SuperMini, WS2812 12-LED ring, small LiPo, 4 touch pads, 1 button. Case
 
 - [circuit](docs/circuit.png)
 - print file: `cad/ringwatch_case.stl`, all 4 case parts in one file, for white SLS nylon
+- STEP files in `cad/` too, one per case part plus all in one, if you want to check the fit or change something
 
 ## Code
 
