@@ -17,9 +17,7 @@ Not printed yet, so a lot of this is still to be checked.
 ESP32-S3 SuperMini, WS2812 12-LED ring, small LiPo, 4 touch pads, 1 button. Case is white SLS nylon, 3D printed. Strap is bought.
 
 - [circuit](docs/circuit.png)
-- print file: `cad/ringwatch_case.stl`, all 4 case parts in one file, for white SLS nylon
-- STEP files in `cad/` too, one per case part plus all in one, if you want to check the fit or change something
-- case model source in `cad/model-source/`, the case is scripted CAD and the STEP and STL were exported from it
+- case model files are kept local, not in this repo
 
 ## Code
 
@@ -83,7 +81,7 @@ Not done yet, this is the order I plan to follow. Steps marked untested have not
 4. Check the USB voltage sense and ring-off-while-charging behaviour. (untested)
 5. Check that charging really stops when the cell is full. (untested)
 6. Measure every real part against the case before ordering the print. (untested)
-7. Order the case print, white SLS nylon, `cad/ringwatch_case.stl` is all 4 parts in one file.
+7. Order the case print, white SLS nylon, all 4 case parts in one file.
 8. Solder the small parts: MOSFET, resistors, capacitor, fuse, switch, button, then the ring and touch pads (copper tape), following `docs/circuit.png`. (untested)
 9. Fit board, ring and battery in the case, close the lids with the 6 M2 x 8 screws, attach the strap. (untested)
 10. Get someone who knows LiPo batteries to look at it before wearing it.
@@ -109,7 +107,7 @@ This is a LiPo battery on your wrist, and some problems are not fixed yet:
 
 - [ ] add a small fuse for the ring
 - [ ] turn the ring off while charging
-- [ ] make a PETG version (this file is only for nylon)
+- [ ] make a PETG version (the case file is only for nylon)
 - [ ] print the case
 - [ ] put it all together
 
